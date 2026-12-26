@@ -199,6 +199,11 @@ function addComment(btn){const input=btn.parentElement.querySelector('input'),va
 function share(btn){const text=btn.closest('.post').innerText;if(navigator.share)navigator.share({title:'FUSUS',text}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(text).then(()=>alert('Publication copiée.')).catch(()=>alert('Partage indisponible.'));else alert('Partage indisponible.');}
 function editName(){const n=prompt('Quel nom souhaites-tu afficher ?',displayName);if(n&&n.trim())displayName=n.trim();}
 document.getElementById('search').addEventListener('input',e=>{const q=e.target.value.toLowerCase();document.querySelectorAll('#feed .post').forEach(p=>p.style.display=p.innerText.toLowerCase().includes(q)?'':'none');});script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-loadSettings();\n</script>
+loadSettings();\n</script<script>
+const SUPABASE_URL = https://newtpidxfhnbzrlzuqtn.supabase.co/rest/v1/;
+const SUPABASE_KEY = sb_publishable_laob7JVGkpIYiEXM-FFvsw_etSYif8D;
+const fususSupabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+console.log("FUSUS connecté !");
+</script>
 </body>
 </html>
