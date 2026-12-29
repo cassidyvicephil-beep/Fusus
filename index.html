@@ -1,0 +1,3260 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#123b78">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<title>FUSUS — Réseau social</title>
+<style>
+:root{--blue:#123b78;--blue-soft:#e8eef8;--bg:#f1f3f6;--white:#fff;--ink:#172235;--muted:#667085;--line:#e1e6ef;--green:#198754;--navy:#0d2b55;--navy2:#174985}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px Arial,Helvetica,sans-serif}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+.topbar{height:60px;background:#fff;position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:0 18px;box-shadow:0 1px 3px #00000012;gap:14px}
+.brand-area{display:flex;align-items:center;gap:10px;min-width:220px}
+.brand{font-size:30px;font-weight:800;letter-spacing:-1.5px;color:var(--navy)}
+.search{width:230px;border:0;background:var(--bg);border-radius:24px;padding:12px 16px;outline:0}
+.topnav{display:flex;align-items:center;justify-content:center;gap:8px;flex:1;height:100%}
+.topnav button{height:48px;min-width:90px;border:0;background:transparent;color:#606770;border-radius:8px;font-size:22px}
+.topnav button.active{color:var(--blue);border-bottom:3px solid var(--blue);border-radius:0}
+.top-actions{display:flex;align-items:center;gap:9px}
+.round{width:40px;height:40px;border:0;border-radius:50%;background:#edf1f7;color:var(--navy);display:grid;place-items:center}.ui-icon{width:22px;height:22px;display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.topnav button,.mobile-bottom button{display:inline-flex;align-items:center;justify-content:center}.primary{background:var(--navy);color:#fff;border:0;border-radius:7px;padding:10px 17px;font-weight:700}.primary:hover{background:var(--navy2)}
+.avatar{width:40px;height:40px;border-radius:50%;background:#d8e8ff;color:#145dbb;display:grid;place-items:center;font-weight:700;flex-shrink:0}
+.page{max-width:1450px;margin:auto;display:grid;grid-template-columns:260px minmax(0,680px) 290px;gap:26px;padding:18px 18px 70px}
+.left,.right{position:sticky;top:76px;height:calc(100vh - 90px);overflow:auto}
+.navitem{display:flex;align-items:center;gap:13px;padding:11px 9px;border-radius:9px;font-weight:600;color:#303338;cursor:pointer}
+.navitem:hover{background:#e4e6eb}.navicon{font-size:22px;width:28px;text-align:center}
+.profile-mini{display:flex;align-items:center;gap:10px;padding:10px 8px;font-weight:700}
+.card{background:#fff;border-radius:10px;box-shadow:0 1px 2px #00000012;margin-bottom:16px}
+.cardpad{padding:14px 16px}
+.muted{color:var(--muted);font-size:13px}
+.section-title{font-weight:700;font-size:17px;margin:2px 0 13px}
+.stories{display:flex;gap:9px;overflow:auto;padding:3px 2px 5px}
+.story{width:112px;height:190px;flex:0 0 112px;border-radius:10px;overflow:hidden;position:relative;background:linear-gradient(160deg,#315b91,#0d2b55);color:#fff;box-shadow:0 1px 3px #0002}
+.story:nth-child(3){background:linear-gradient(160deg,#536b91,#253e66)}.story:nth-child(4){background:linear-gradient(160deg,#557b78,#244c49)}.story:nth-child(5){background:linear-gradient(160deg,#68769a,#303d65)}
+.story .story-avatar{position:absolute;top:10px;left:10px;width:39px;height:39px;border:3px solid var(--blue);border-radius:50%;background:#fff;color:var(--blue);display:grid;place-items:center;font-weight:bold}
+.story strong{position:absolute;bottom:12px;left:10px;font-size:13px;text-shadow:0 1px 2px #0008}
+.story.add{background:#fff;color:var(--ink);text-align:center}
+.story.add .plus{position:absolute;top:112px;left:40px;width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;font-size:25px;line-height:34px}
+.story.add strong{left:0;right:0;color:var(--ink);text-shadow:none}
+.composer-top{display:flex;align-items:center;gap:10px}
+.composer-top input{flex:1;min-width:0;border:0;background:var(--bg);border-radius:24px;padding:13px 16px;outline:0}
+.composer-actions{display:flex;border-top:1px solid var(--line);margin-top:13px;padding-top:10px;gap:5px}
+.action{flex:1;border:0;background:transparent;padding:9px 5px;border-radius:7px;color:var(--muted);font-weight:600}
+.action:hover{background:var(--bg)}
+.post-head{display:flex;align-items:center;gap:10px;padding:14px 16px 0}
+.post-head .name{font-weight:700}.post-body{padding:10px 16px 13px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.post-photo{display:block;width:100%;max-height:560px;object-fit:cover;background:#e4e6eb}
+.post-stats{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;padding:10px 16px;border-bottom:1px solid var(--line)}
+.post-buttons{display:flex;padding:4px 10px;gap:4px}
+.post-buttons button{flex:1;background:transparent;border:0;border-radius:7px;padding:10px 3px;color:var(--muted);font-weight:700}
+.post-buttons button:hover{background:var(--bg)}.post-buttons .liked{color:var(--blue)}
+.comment-area{display:none;padding:0 14px 13px;gap:8px}.comment-area input{flex:1;min-width:0;border:0;background:var(--bg);border-radius:20px;padding:11px 14px;outline:0}
+.comment{margin:5px 14px 10px;padding:9px 12px;background:var(--bg);border-radius:14px;font-size:13px}
+.right-title{font-weight:700;color:var(--muted);padding:9px 0 12px;border-bottom:1px solid #d5d8de;margin-bottom:8px}
+.suggest{display:flex;align-items:center;gap:10px;padding:10px 2px}
+.suggest .avatar{width:38px;height:38px}
+.suggest button{margin-left:auto;background:var(--blue-soft);color:var(--blue);border:0;border-radius:6px;padding:8px 10px;font-weight:700}
+.section{display:none}.section.active{display:block}.friend-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.friend-row{display:flex;align-items:center;gap:12px;padding:12px 4px;border-top:1px solid var(--line)}.friend-row .avatar{width:48px;height:48px}.friend-row .friend-meta{flex:1;min-width:0}.friend-row button{border:0;border-radius:7px;padding:9px 12px;font-weight:700;background:var(--blue-soft);color:var(--navy)}.friend-row button.accept{background:var(--navy);color:#fff}.friend-empty{padding:20px;text-align:center;color:var(--muted)}
+.notice{padding:24px;text-align:center;color:var(--muted)}
+.settings-wrap{display:grid;gap:14px}.settings-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px}
+.settings-card h3{margin:0 0 12px;color:var(--navy)}.settings-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid var(--line)}
+.settings-row:first-of-type{border-top:0}.settings-row label{font-weight:600}.settings-row small{display:block;color:var(--muted);font-weight:400;margin-top:3px}
+.settings-row input[type=text],.settings-row select{max-width:48%;padding:9px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
+.settings-row input[type=checkbox]{width:20px;height:20px;accent-color:var(--navy)}
+.settings-note{font-size:13px;color:var(--muted);line-height:1.5}.creator-panel{background:linear-gradient(135deg,#071d42,#123f7d);color:#fff;border-radius:12px;padding:18px}
+.creator-panel b{font-size:18px}.settings-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
+.settings-actions button{border:0;border-radius:8px;padding:10px 14px;font-weight:700;cursor:pointer}.settings-save{background:var(--navy);color:#fff}.settings-reset{background:#e8edf5;color:var(--navy)}
+body.fusus-dark-preview{--bg:#0b1425;--card:#111f35;--ink:#edf3ff;--muted:#b6c4d8;--line:#263b5b;background:var(--bg);color:var(--ink)}
+body.fusus-dark-preview .card,body.fusus-dark-preview .settings-card{background:var(--card);color:var(--ink);border-color:var(--line)}
+body.fusus-dark-preview .settings-row input,body.fusus-dark-preview .settings-row select{background:#0b1425;color:#edf3ff;border-color:#345078}
+body.fusus-compact .post-body{padding-top:5px;padding-bottom:6px}
+.mobile-bottom{display:none}
+@media(max-width:1100px){.page{grid-template-columns:220px minmax(0,680px);max-width:950px}.right{display:none}}
+@media(max-width:700px){
+ .topbar{padding:0 10px;height:56px}.brand-area{min-width:0}.brand{font-size:27px}.search{width:42px;padding:11px;font-size:0;background:#f0f2f5 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%2365676b' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-4-4'/%3E%3C/svg%3E") center no-repeat}
+ .topnav{display:none}.top-actions{gap:5px}.top-actions .round{width:36px;height:36px}
+ .page{display:block;padding:10px 0 75px}.left,.right{display:none}.main{width:100%}.card{border-radius:0;margin-bottom:9px}.stories-card{border-radius:0;padding:12px}
+ .story{height:165px;width:100px;flex-basis:100px}.mobile-bottom{position:fixed;bottom:0;left:0;right:0;height:57px;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;align-items:center;z-index:30}
+ .mobile-bottom button{border:0;background:none;color:#65676b;font-size:21px;height:100%;flex:1}.mobile-bottom button.active{color:var(--blue);border-top:3px solid var(--blue)}
+}
+</style>
+<style id="fusus-theme">
+/* =====================================================================
+   FUSUS — thème « bleu clair » + composants ajoutés
+   (bloc séparé : le CSS d'origine n'est pas modifié)
+   ===================================================================== */
+:root{
+  --blue:#4a90e2;
+  --blue-soft:#e8f1fd;
+  --navy:#4a90e2;
+  --navy2:#6aa9ea;
+  --fu-light:#7fb3ee;
+  --fu-shadow:0 6px 24px #0b2b551f;
+}
+/* boutons : tous en bleu clair */
+.primary{background:var(--blue);color:#fff}
+.primary:hover{background:#3d81d4}
+.settings-save{background:var(--blue);color:#fff}
+.settings-reset{background:var(--fu-light);color:#fff}
+.settings-reset:hover{background:var(--blue)}
+.card .settings-reset,.card .settings-save{border:0;border-radius:8px;padding:10px 14px;font-weight:700;cursor:pointer}
+.secondary{background:var(--fu-light);color:#fff;border:0;border-radius:7px;padding:10px 17px;font-weight:700;cursor:pointer}
+.secondary:hover{background:var(--blue)}
+.friend-tabs button{background:var(--blue);color:#fff;border:0;border-radius:7px;padding:9px 13px;font-weight:700;cursor:pointer}
+.friend-tabs button:hover{background:#3d81d4}
+.friend-row button{background:var(--blue);color:#fff}
+.friend-row button.accept{background:var(--blue);color:#fff}
+.friend-row button:disabled{background:var(--blue-soft);color:var(--blue)}
+.creator-panel{background:linear-gradient(135deg,var(--blue),var(--fu-light))}
+.story.add .plus{background:var(--blue);box-shadow:0 2px 8px #4a90e266}
+.story .story-avatar{border-color:var(--blue)}
+.brand{color:var(--blue)}
+.mobile-bottom button.active,.topnav button.active{color:var(--blue);border-color:var(--blue)}
+
+/* carte « Créer une story » : la photo du profil occupe l'espace blanc */
+.story.add{background-size:cover;background-position:center;background-repeat:no-repeat;cursor:pointer}
+.story.add.has-photo .story-avatar{display:none}
+.story.add.has-photo strong{color:#fff;text-shadow:0 1px 6px #00000099;background:linear-gradient(transparent,#00000066)}
+.story.add.has-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#00000000 55%,#00000055);pointer-events:none}
+
+/* ---------------- espace de conversation plein écran ---------------- */
+.fu-overlay{position:fixed;inset:0;background:#fff;z-index:80;display:flex;flex-direction:column;font-family:inherit}
+.fu-head{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0}
+.fu-head .fu-title{flex:1;min-width:0}
+.fu-head .fu-title b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fu-head .fu-title span{font-size:12px;color:var(--muted)}
+.fu-btn{width:38px;height:38px;border-radius:50%;border:0;background:var(--blue-soft);color:var(--blue);display:grid;place-items:center;cursor:pointer;font-size:17px;flex-shrink:0}
+.fu-btn:hover{background:var(--blue);color:#fff}
+.fu-btn.plain{background:transparent;color:var(--blue)}
+.fu-thread{flex:1;overflow-y:auto;padding:14px 12px 6px;display:flex;flex-direction:column;gap:8px;background:var(--bg)}
+.fu-bubble{max-width:78%;padding:9px 13px;border-radius:16px;font-size:14px;line-height:1.35;background:#fff;box-shadow:0 1px 2px #00000010;word-wrap:break-word;overflow-wrap:break-word}
+.fu-bubble.me{align-self:flex-end;background:var(--blue);color:#fff;border-bottom-right-radius:5px}
+.fu-bubble.them{align-self:flex-start;border-bottom-left-radius:5px}
+.fu-bubble .fu-time{display:block;font-size:10px;opacity:.65;margin-top:3px;text-align:right}
+.fu-bubble img,.fu-bubble video{display:block;max-width:220px;border-radius:10px;margin-bottom:4px}
+.fu-bubble audio{max-width:230px;display:block}
+.fu-typing{align-self:flex-start;background:#fff;border-radius:16px;padding:10px 14px;color:var(--muted);font-size:13px}
+.fu-composer{display:flex;align-items:center;gap:6px;padding:8px 10px;border-top:1px solid var(--line);background:#fff}
+.fu-composer input{flex:1;min-width:0;border:0;background:var(--bg);border-radius:20px;padding:11px 15px;outline:0;font-size:15px}
+.fu-composer .fu-send{width:auto;border-radius:20px;padding:0 16px;height:38px;background:var(--blue);color:#fff;border:0;font-weight:700;cursor:pointer}
+.fu-empty{margin:auto;text-align:center;color:var(--muted);padding:24px}
+
+/* ---------------- appel ---------------- */
+.fu-call{position:fixed;inset:0;z-index:90;background:linear-gradient(160deg,#2f5f9e,#4a90e2);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center}
+.fu-call .fu-call-avatar{width:110px;height:110px;border-radius:50%;background:#ffffff2e;display:grid;place-items:center;font-size:40px;font-weight:800;border:3px solid #ffffff66;background-size:cover;background-position:center}
+.fu-call .fu-call-name{font-size:22px;font-weight:800}
+.fu-call .fu-call-state{opacity:.9;font-size:14px}
+.fu-call .fu-call-note{position:absolute;bottom:14px;font-size:11px;opacity:.7;padding:0 20px}
+.fu-call-actions{display:flex;gap:18px;margin-top:18px}
+.fu-call-actions button{width:58px;height:58px;border-radius:50%;border:0;background:#ffffff26;color:#fff;font-size:22px;cursor:pointer;display:grid;place-items:center}
+.fu-call-actions button.on{background:#fff;color:var(--blue)}
+.fu-call-actions button.end{background:#e5484d}
+
+/* ---------------- menu façon Facebook ---------------- */
+.fu-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:6px}
+.fu-tile{display:flex;align-items:center;gap:10px;padding:12px;border-radius:12px;background:var(--bg);cursor:pointer;font-weight:600;font-size:14px;border:0;text-align:left;width:100%}
+.fu-tile:hover{background:var(--blue-soft)}
+.fu-tile .fu-tile-ico{width:34px;height:34px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:16px;flex-shrink:0}
+.fu-title-row{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.fu-mini{font-size:12px;color:var(--muted)}
+.fu-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.fu-price{color:var(--blue);font-weight:800}
+.fu-input{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:10px 12px;font-size:14px;min-width:0}
+.fu-game{background:var(--blue-soft);border-radius:12px;padding:14px;margin-top:10px}
+.fu-game-score{font-weight:800;color:var(--blue)}
+@media (max-width:640px){
+  .fu-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fu-bubble{max-width:86%}
+}
+
+</style>
+</head>
+<body>
+<header class="topbar">
+ <div class="brand-area"><div class="brand">FUSUS</div><input class="search" id="search" placeholder="Rechercher sur FUSUS" aria-label="Rechercher"></div>
+ <nav class="topnav"><button class="active" onclick="show('home',this)" title="Accueil"><svg class="ui-icon" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></button><button onclick="show('friends',this)" title="Amis"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM20 8v6m3-3h-6"/></svg></button><button onclick="show('videos',this)" title="Vidéos"><svg class="ui-icon" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg></button><button onclick="show('messages',this)" title="Messages"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-9 8.5 9.5 9.5 0 0 1-4-.9L3 21l1.9-4.4A8.2 8.2 0 0 1 3 11.5 8.5 8.5 0 0 1 12 3a8.5 8.5 0 0 1 9 8.5Z"/></svg></button></nav>
+ <div class="top-actions"><button class="round" onclick="show('messages')" aria-label="Messages"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M4 5h16v14H4zM4 7l8 6 8-6"/></svg></button><button class="round" onclick="show('notifications')" aria-label="Notifications"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></button><div class="avatar">F</div></div>
+</header>
+<div class="page">
+ <aside class="left">
+  <div class="profile-mini"><div class="avatar">F</div><span>Mon profil</span></div>
+  <div class="navitem" onclick="show('friends')"><span class="navicon">♧</span>Amis</div>
+  <div class="navitem" onclick="show('memories')"><span class="navicon">🕘</span>Souvenirs</div>
+  <div class="navitem" onclick="show('saved')"><span class="navicon">🔖</span>Enregistrements</div>
+  <div class="navitem" onclick="show('groups')"><span class="navicon">👨‍👩‍👧‍👦</span>Groupes</div>
+  <div class="navitem" onclick="show('videos')"><span class="navicon">▶️</span>Vidéos</div>
+  <div class="navitem" onclick="show('events')"><span class="navicon">📅</span>Événements</div>
+  <div class="navitem" onclick="show('settings')"><span class="navicon">⚙️</span>Paramètres</div>
+ </aside>
+ <main class="main">
+  <section id="home" class="section active">
+   <div class="card cardpad stories-card"><div class="section-title">Stories</div><div class="stories">
+    <div class="story add"><div class="story-avatar">F</div><div class="plus">+</div><strong>Créer une story</strong></div>
+    <div class="story"><div class="story-avatar">A</div><strong>Amine</strong></div><div class="story"><div class="story-avatar">S</div><strong>Sarah</strong></div><div class="story"><div class="story-avatar">M</div><strong>Malik</strong></div><div class="story"><div class="story-avatar">N</div><strong>Nadia</strong></div>
+   </div></div>
+   <div class="card cardpad">
+    <div class="composer-top"><div class="avatar">F</div><input id="postText" placeholder="À quoi pensez-vous ?"></div>
+    <div id="preview"></div>
+    <div class="composer-actions"><label class="action"><svg class="ui-icon" style="display:inline-block;vertical-align:middle" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="m21 15-5-5L5 20"/></svg> Photo/vidéo<input id="photo" type="file" accept="image/*,video/*" hidden></label><button class="action" onclick="show('videos')"><svg class="ui-icon" style="display:inline-block;vertical-align:middle" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg> Vidéo</button><button class="action" onclick="alert('La diffusion en direct sera ajoutée avec les serveurs FUSUS.')"><svg class="ui-icon" style="display:inline-block;vertical-align:middle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg> En direct</button></div>
+    <div style="display:flex;justify-content:flex-end;margin-top:8px"><button class="primary" onclick="publish()">Publier</button></div>
+   </div>
+   <div id="feed">
+    <article class="card post"><div class="post-head"><div class="avatar">F</div><div><div class="name">FUSUS</div><div class="muted">Publication de bienvenue · À l’instant</div></div></div><div class="post-body">Bienvenue sur FUSUS ! Un nouvel espace pour partager tes idées, découvrir des communautés et rester en contact. 💙</div><div class="post-stats"><span>👍 12</span><span>3 commentaires</span></div><div class="post-buttons"><button onclick="like(this)"><svg class="ui-icon" style="display:inline-block;vertical-align:middle" viewBox="0 0 24 24"><path d="M7 10v11H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2zm0 0 5-8c2 0 3 2 2 4l-1 4h6a2 2 0 0 1 2 2l-2 7a2 2 0 0 1-2 2H7"/></svg> J’aime</button><button onclick="comments(this)"><svg class="ui-icon" style="display:inline-block;vertical-align:middle" viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-9 8.5 9.5 9.5 0 0 1-4-.9L3 21l1.9-4.4A8.2 8.2 0 0 1 3 11.5 8.5 8.5 0 0 1 12 3a8.5 8.5 0 0 1 9 8.5Z"/></svg> Commenter</button><button onclick="share(this)"><svg class="ui-icon" style="display:inline-block;vertical-align:middle" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M5 13v7h14v-7"/></svg> Partager</button></div><div class="comment-area"><input placeholder="Écrire un commentaire…"><button class="primary" onclick="addComment(this)">Envoyer</button></div><div class="comments"></div></article>
+   </div>
+  </section>
+  <section id="profile" class="section"><div class="card cardpad"><h2>Mon profil</h2><div class="avatar">F</div><p class="muted">Ton espace personnel FUSUS.</p><button class="primary" onclick="editName()">Modifier le profil</button></div></section>
+  <section id="explore" class="section"><div class="card notice"><h2>Découvrir</h2>Les publications et communautés à découvrir apparaîtront ici.</div></section>
+  <section id="messages" class="section"><div class="card notice"><h2>Messages</h2>La messagerie sera activée lors de la connexion au backend.</div></section>
+  <section id="notifications" class="section"><div class="card notice"><h2>Notifications</h2>Tu retrouveras ici tes nouvelles notifications.</div></section>
+  <section id="videos" class="section"><div class="card notice"><h2>Vidéos</h2>Un espace vidéo sera ajouté dans une prochaine étape.</div></section>
+  <section id="friends" class="section"><div class="card cardpad"><h2>Amis</h2><p class="muted">Retrouve des personnes et développe ton réseau FUSUS.</p><input id="friendSearch" class="search" style="width:100%;font-size:15px" placeholder="Rechercher une personne..." oninput="filterFriends()"><div class="friend-tabs"><button class="primary" onclick="friendTab('suggestions')">Suggestions</button><button class="secondary" onclick="friendTab('requests')">Demandes reçues</button><button class="secondary" onclick="friendTab('list')">Mes amis</button></div><div id="friendList"></div></div></section>
+  <section id="groups" class="section"><div class="card notice"><h2>Groupes</h2>Les groupes seront disponibles prochainement.</div></section>
+  <section id="saved" class="section"><div class="card notice"><h2>Enregistrements</h2>Tes publications enregistrées apparaîtront ici.</div></section>
+  <section id="memories" class="section"><div class="card notice"><h2>Souvenirs</h2>Tes souvenirs apparaîtront ici.</div></section>
+  <section id="events" class="section"><div class="card notice"><h2>Événements</h2>Les événements seront disponibles prochainement.</div></section>
+  <section id="settings" class="section">
+ <div class="card cardpad"><h2>Paramètres</h2><p class="muted">Personnalise ton expérience FUSUS et contrôle tes préférences.</p>
+ <div class="settings-wrap">
+  <div class="settings-card"><h3>👤 Profil et compte</h3>
+   <div class="settings-row"><div><label for="settingName">Nom affiché</label><small>Nom visible sur tes publications.</small></div><input id="settingName" type="text" value="Mon profil" maxlength="40"></div>
+   <div class="settings-row"><div><label for="settingBio">Biographie</label><small>Une courte présentation.</small></div><input id="settingBio" type="text" placeholder="Présente-toi..." maxlength="100"></div>
+   <div class="settings-row"><div><label for="settingLanguage">Langue</label></div><select id="settingLanguage"><option>Français</option><option>English</option><option>العربية</option></select></div>
+  </div>
+  <div class="settings-card"><h3>🔒 Confidentialité</h3>
+   <div class="settings-row"><div><label for="privateProfile">Profil privé</label><small>Limiter la visibilité du profil.</small></div><input id="privateProfile" type="checkbox"></div>
+   <div class="settings-row"><div><label for="friendRequests">Demandes d’amis</label><small>Autoriser les demandes d’amis.</small></div><input id="friendRequests" type="checkbox" checked></div>
+   <div class="settings-row"><div><label for="onlineStatus">Statut en ligne</label><small>Afficher quand tu es actif.</small></div><input id="onlineStatus" type="checkbox" checked></div>
+  </div>
+  <div class="settings-card"><h3>🔔 Notifications</h3>
+   <div class="settings-row"><div><label for="notifFriends">Demandes et activités des amis</label></div><input id="notifFriends" type="checkbox" checked></div>
+   <div class="settings-row"><div><label for="notifComments">Commentaires et réactions</label></div><input id="notifComments" type="checkbox" checked></div>
+   <div class="settings-row"><div><label for="notifNews">Actualités FUSUS</label></div><input id="notifNews" type="checkbox"></div>
+  </div>
+  <div class="settings-card"><h3>🎨 Apparence</h3>
+   <div class="settings-row"><div><label for="settingTheme">Thème</label><small>Choisis l’apparence.</small></div><select id="settingTheme"><option value="light">Clair</option><option value="dark">Sombre (aperçu)</option></select></div>
+   <div class="settings-row"><div><label for="compactMode">Affichage compact</label><small>Réduire l’espace entre les publications.</small></div><input id="compactMode" type="checkbox"></div>
+  </div>
+  <div class="settings-card"><h3>🛡️ Sécurité</h3>
+   <div class="settings-row"><div><label>Mot de passe</label><small>Gestion disponible après activation des vrais comptes.</small></div><span class="muted">À venir</span></div>
+   <div class="settings-row"><div><label>Sessions et appareils</label><small>Voir les appareils connectés après activation des comptes.</small></div><span class="muted">À venir</span></div>
+   <p class="settings-note">Ne saisis pas de mot de passe ni d’informations sensibles dans cette version de démonstration.</p>
+  </div>
+  <div class="settings-card"><h3>ℹ️ À propos de FUSUS</h3>
+   <div class="creator-panel"><div>FUSUS</div><b>Créé par ISAAC TOGYALLAH</b><p>Connect. Share. Discover.</p><small>Réseau social indépendant · Version prototype</small></div>
+   <p class="settings-note">FUSUS est une interface de démonstration. Les comptes réels, la synchronisation, la messagerie et les paramètres de sécurité nécessiteront un serveur et une base de données.</p>
+  </div>
+ </div>
+ <div class="settings-actions"><button class="settings-save" onclick="saveSettings()">Enregistrer les paramètres</button><button class="settings-reset" onclick="resetSettings()">Réinitialiser</button></div>
+ <p id="settingsStatus" class="settings-note" aria-live="polite"></p></div>
+</section>
+ </main>
+ <aside class="right"><div class="right-title">Contacts</div><div class="suggest"><div class="avatar">A</div><div><b>Amine</b><div class="muted">Actif récemment</div></div></div><div class="suggest"><div class="avatar">S</div><div><b>Sarah</b><div class="muted">Actif récemment</div></div></div><div class="suggest"><div class="avatar">M</div><div><b>Malik</b><div class="muted">Actif récemment</div></div></div><div class="right-title" style="margin-top:20px">Raccourcis</div><div class="navitem" onclick="show('groups')">👥 Groupes</div><div class="navitem" onclick="show('events')">📅 Événements</div></aside>
+</div>
+<nav class="mobile-bottom"><button class="active" onclick="show('home',this)" aria-label="Accueil"><svg class="ui-icon" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></button><button onclick="show('friends',this)" aria-label="Amis"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM20 8v6m3-3h-6"/></svg></button><button onclick="show('videos',this)" aria-label="Vidéos"><svg class="ui-icon" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg></button><button onclick="show('messages',this)" aria-label="Messages"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-9 8.5 9.5 9.5 0 0 1-4-.9L3 21l1.9-4.4A8.2 8.2 0 0 1 3 11.5 8.5 8.5 0 0 1 12 3a8.5 8.5 0 0 1 9 8.5Z"/></svg></button><button onclick="show('profile',this)" aria-label="Profil"><svg class="ui-icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></button></nav>
+<script>
+/* FUSUS compat : polyfills pour anciens navigateurs (append, prepend, replaceChildren, remove) */
+(function(){
+ function nn(a){var out=[];for(var i=0;i<a.length;i++){var n=a[i];out.push(n&&n.nodeType?n:document.createTextNode(String(n)));}return out;}
+ if(!Element.prototype.append){Element.prototype.append=function(){var a=nn(arguments);for(var i=0;i<a.length;i++)this.appendChild(a[i]);};}
+ if(!Element.prototype.prepend){Element.prototype.prepend=function(){var a=nn(arguments);for(var i=a.length-1;i>=0;i--)this.insertBefore(a[i],this.firstChild);};}
+ if(!Element.prototype.replaceChildren){Element.prototype.replaceChildren=function(){while(this.firstChild)this.removeChild(this.firstChild);var a=nn(arguments);for(var i=0;i<a.length;i++)this.appendChild(a[i]);};}
+ if(!Element.prototype.remove){Element.prototype.remove=function(){if(this.parentNode)this.parentNode.removeChild(this);};}
+ if(!String.prototype.includes){String.prototype.includes=function(s){return this.indexOf(s)!==-1;};}
+ if(!String.prototype.startsWith){String.prototype.startsWith=function(s){return this.indexOf(s)===0;};}
+})();
+let photoFile=null,displayName='Mon profil';
+const people=[{name:'Amine',letter:'A',status:'Suggestion',state:'suggestion'},{name:'Sarah',letter:'S',status:'Suggestion',state:'suggestion'},{name:'Malik',letter:'M',status:'Suggestion',state:'suggestion'},{name:'Nadia',letter:'N',status:'Demande reçue',state:'request'},{name:'Adam',letter:'A',status:'Demande reçue',state:'request'}];let friendMode='suggestions';
+function renderFriends(){const box=document.getElementById('friendList');if(!box)return;const q=((document.getElementById('friendSearch')||{}).value||'').toLowerCase();const wanted=friendMode==='list'?'friend':friendMode==='requests'?'request':'suggestion';const rows=people.filter(p=>p.state===wanted&&p.name.toLowerCase().includes(q));box.replaceChildren();if(!rows.length){box.innerHTML='<div class="friend-empty">Aucune personne dans cette liste pour le moment.</div>';return;}rows.forEach(p=>{const row=document.createElement('div');row.className='friend-row';const av=document.createElement('div');av.className='avatar';av.textContent=p.letter;const meta=document.createElement('div');meta.className='friend-meta';const b=document.createElement('b');b.textContent=p.name;const small=document.createElement('div');small.className='muted';small.textContent=p.state==='friend'?'Ami FUSUS':p.status;meta.append(b,small);const btn=document.createElement('button');if(p.state==='suggestion'){btn.textContent='Ajouter';btn.onclick=()=>{p.state='sent';btn.textContent='Demande envoyée';btn.disabled=true;small.textContent='Demande envoyée';};}else if(p.state==='request'){btn.className='accept';btn.textContent='Accepter';btn.onclick=()=>{p.state='friend';renderFriends();};}else{btn.textContent='Ajouter';btn.disabled=true;}row.append(av,meta,btn);box.append(row);});}
+function friendTab(mode){friendMode=mode;renderFriends();}
+function filterFriends(){renderFriends();}
+
+
+const settingIds=['settingName','settingBio','settingLanguage','privateProfile','friendRequests','onlineStatus','notifFriends','notifComments','notifNews','settingTheme','compactMode'];
+function applySettings(){document.body.classList.toggle('fusus-dark-preview',(document.getElementById('settingTheme')||{}).value==='dark');document.body.classList.toggle('fusus-compact',!!(document.getElementById('compactMode')||{}).checked);}
+function saveSettings(){
+ const data={};settingIds.forEach(id=>{const el=document.getElementById(id);data[id]=el.type==='checkbox'?el.checked:el.value;});
+ try{localStorage.setItem('fusus_settings_v1',JSON.stringify(data));}catch(e){}
+ displayName=(data.settingName||'Mon profil').trim()||'Mon profil';
+ const status=document.getElementById('settingsStatus');if(status)status.textContent='Préférences enregistrées sur cet appareil.';
+ applySettings();
+}
+function loadSettings(){
+ try{const data=JSON.parse(localStorage.getItem('fusus_settings_v1')||'{}');settingIds.forEach(id=>{if(data[id]===undefined)return;const el=document.getElementById(id);if(el.type==='checkbox')el.checked=!!data[id];else el.value=data[id];});}catch(e){}
+ const name=document.getElementById('settingName');if(name&&name.value)displayName=name.value;applySettings();
+}
+function resetSettings(){
+ if(!confirm('Réinitialiser les préférences FUSUS sur cet appareil ?'))return;
+ try{localStorage.removeItem('fusus_settings_v1');}catch(e){}
+ settingIds.forEach(id=>{const el=document.getElementById(id);if(el.type==='checkbox')el.checked=['friendRequests','onlineStatus','notifFriends','notifComments'].includes(id);else if(id==='settingName')el.value='Mon profil';else if(id==='settingLanguage')el.value='Français';else if(id==='settingTheme')el.value='light';else el.value='';});
+ displayName='Mon profil';applySettings();document.getElementById('settingsStatus').textContent='Paramètres réinitialisés.';
+}
+
+function show(id,btn){if(id==='friends')renderFriends();document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));const target=document.getElementById(id);if(target)target.classList.add('active');document.querySelectorAll('.mobile-bottom button,.topnav button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}
+document.getElementById('photo').addEventListener('change',e=>{photoFile=e.target.files[0]||null;const p=document.getElementById('preview');p.replaceChildren();if(photoFile){if(!photoFile.type.startsWith('image/')){alert('Choisis une image.');photoFile=null;return;}const img=document.createElement('img');img.className='post-photo';img.style.marginTop='12px';img.src=URL.createObjectURL(photoFile);p.appendChild(img);}});
+function publish(){const input=document.getElementById('postText'),text=input.value.trim();if(!text&&!photoFile){alert('Écris un message ou ajoute une photo.');return;}const post=document.createElement('article');post.className='card post';const head=document.createElement('div');head.className='post-head';head.innerHTML='<div class="avatar">F</div><div><div class="name"></div><div class="muted">À l’instant</div></div>';head.querySelector('.name').textContent=displayName;post.appendChild(head);if(text){const body=document.createElement('div');body.className='post-body';body.textContent=text;post.appendChild(body);}if(photoFile){const img=document.createElement('img');img.className='post-photo';img.src=URL.createObjectURL(photoFile);img.alt='Photo publiée';post.appendChild(img);}const stats=document.createElement('div');stats.className='post-stats';stats.innerHTML='<span>👍 0</span><span>0 commentaire</span>';post.appendChild(stats);const actions=document.createElement('div');actions.className='post-buttons';actions.innerHTML='<button onclick="like(this)">♡ J’aime</button><button onclick="comments(this)">▢ Commenter</button><button onclick="share(this)">↗ Partager</button>';post.appendChild(actions);const area=document.createElement('div');area.className='comment-area';area.innerHTML='<input placeholder="Écrire un commentaire…"><button class="primary" onclick="addComment(this)">Envoyer</button>';post.appendChild(area);const cs=document.createElement('div');cs.className='comments';post.appendChild(cs);document.getElementById('feed').prepend(post);input.value='';document.getElementById('preview').replaceChildren();document.getElementById('photo').value='';photoFile=null;}
+function like(btn){btn.classList.toggle('liked');btn.textContent=btn.classList.contains('liked')?'👍 J’aime':'👍 J’aime';const stats=btn.closest('.post').querySelector('.post-stats span');let n=parseInt((stats.textContent.match(/\d+/)||[])[0]||'0');stats.textContent='👍 '+(btn.classList.contains('liked')?n+1:Math.max(0,n-1));}
+function comments(btn){const area=btn.closest('.post').querySelector('.comment-area');area.style.display=area.style.display==='flex'?'none':'flex';}
+function addComment(btn){const input=btn.parentElement.querySelector('input'),value=input.value.trim();if(!value)return;const c=document.createElement('div');c.className='comment';c.textContent=displayName+' : '+value;btn.closest('.post').querySelector('.comments').appendChild(c);input.value='';}
+function share(btn){const text=btn.closest('.post').innerText;if(navigator.share)navigator.share({title:'FUSUS',text}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(text).then(()=>alert('Publication copiée.')).catch(()=>alert('Partage indisponible.'));else alert('Partage indisponible.');}
+function editName(){const n=prompt('Quel nom souhaites-tu afficher ?',displayName);if(n&&n.trim())displayName=n.trim();}
+document.getElementById('search').addEventListener('input',e=>{const q=e.target.value.toLowerCase();document.querySelectorAll('#feed .post').forEach(p=>p.style.display=p.innerText.toLowerCase().includes(q)?'':'none');});
+loadSettings();
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer onerror="window.__fususLibFailed=true"></script>
+<script>
+/* Client Supabase : initialisation non bloquante et tolérante aux pannes du CDN */
+window.fususSupabase = null;
+function fususInitSupabase(){
+  if (window.fususSupabase) return;
+  if (!window.supabase || typeof window.supabase.createClient !== 'function') return;
+  try {
+    window.fususSupabase = window.supabase.createClient(
+      "https://newtpidxfhnbzrlzuqtn.supabase.co",
+      "sb_publishable_laob7JVGkpIYiEXM-FFvsw_etSYif8D"
+    );
+    console.log("FUSUS : client Supabase initialisé.");
+  } catch (e) { console.warn("FUSUS : échec d'initialisation Supabase", e); }
+}
+document.addEventListener('DOMContentLoaded', fususInitSupabase);
+window.addEventListener('load', fususInitSupabase);
+setTimeout(fususInitSupabase, 3000);
+</script>
+<script>
+/* =====================================================================
+   FUSUS — MOTEUR APPLICATIF
+   Le HTML et le CSS de départ ne sont jamais modifiés : tout est
+   construit avec les classes et couleurs déjà présentes dans la page.
+   Écrit en ES5 : compatible Android ancien / Opera Mini.
+   ===================================================================== */
+(function () {
+  "use strict";
+
+  var KEY = "fusus_app_v3";
+  var OLD = "fusus_state_v1";           /* ancienne sauvegarde (nom, photo...) */
+  var doc = document;
+
+  /* ------------------------- micro-outils ------------------------- */
+  function $(id) { return doc.getElementById(id); }
+  function all(sel, root) { return Array.prototype.slice.call((root || doc).querySelectorAll(sel)); }
+  function el(tag, cls, text) {
+    var n = doc.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined && text !== null) n.textContent = String(text);
+    return n;
+  }
+  function matches(n, sel) {
+    var f = n.matches || n.msMatchesSelector || n.webkitMatchesSelector;
+    return !!(f && f.call(n, sel));
+  }
+  function up(n, sel) { while (n && n.nodeType === 1) { if (matches(n, sel)) return n; n = n.parentNode; } return null; }
+  function trim(s) { return String(s === undefined || s === null ? "" : s).replace(/^\s+|\s+$/g, ""); }
+  function uid(p) { return (p || "id") + Math.random().toString(36).slice(2, 8) + Date.now().toString(36); }
+  function initials(name) {
+    var n = trim(name); if (!n) return "F";
+    var p = n.split(/\s+/);
+    return ((p[0].charAt(0) || "F") + (p.length > 1 ? (p[p.length - 1].charAt(0) || "") : "")).toUpperCase();
+  }
+  function myInitials() {
+    var n = trim(state.name);
+    if (!n || n === "Mon profil") return "F";
+    return initials(n);
+  }
+  function each(a, fn) { for (var i = 0; i < a.length; i++) fn(a[i], i); }
+  function clear(n) { while (n && n.firstChild) n.removeChild(n.firstChild); }
+  function ago(ts) {
+    var s = Math.max(0, Math.floor((Date.now() - (ts || Date.now())) / 1000));
+    if (s < 60) return "à l’instant";
+    var m = Math.floor(s / 60); if (m < 60) return "il y a " + m + " min";
+    var h = Math.floor(m / 60); if (h < 24) return "il y a " + h + " h";
+    var d = Math.floor(h / 24); if (d === 1) return "hier";
+    if (d < 7) return "il y a " + d + " jours";
+    try { return new Date(ts).toLocaleDateString("fr-FR"); } catch (e) { return d + " jours"; }
+  }
+  function plural(n, one, many) { return n + " " + (n > 1 ? many : one); }
+
+  /* ------------------------- état ------------------------- */
+  function defaults() {
+    return {
+      name: "", bio: "", avatar: null,
+      posts: [], saved: [], stories: [], notifications: [], videos: [],
+      people: [
+        { name: "Amine", letter: "A", state: "suggestion" },
+        { name: "Sarah", letter: "S", state: "suggestion" },
+        { name: "Malik", letter: "M", state: "suggestion" },
+        { name: "Nadia", letter: "N", state: "request" },
+        { name: "Adam", letter: "A", state: "request" },
+        { name: "Fatime", letter: "F", state: "friend" },
+        { name: "Youssouf", letter: "Y", state: "friend" }
+      ],
+      groups: [], events: [],
+      convs: [
+        { id: "phoenix", name: "Phoenix AI", letter: "P", assistant: true, msgs: [{ me: false, text: "Salut ! Je suis Phoenix AI, l’assistant de FUSUS. Pose-moi une question : je peux t’aider sur l’application, faire un calcul ou te donner l’heure.", ts: Date.now() - 300000 }] },
+        { id: "c1", name: "Amine", letter: "A", msgs: [{ me: false, text: "Salut ! Bienvenue sur FUSUS 😄", ts: Date.now() - 5400000 }] },
+        { id: "c2", name: "Sarah", letter: "S", msgs: [{ me: false, text: "Tu as vu la nouvelle version ?", ts: Date.now() - 10800000 }] },
+        { id: "c3", name: "Malik", letter: "M", msgs: [] },
+        { id: "c4", name: "Nadia", letter: "N", msgs: [] }
+      ],
+      assistant: { enabled: true, name: "Phoenix AI", prompt: "Tu es Phoenix AI, l’assistant intégré à FUSUS. Tu réponds en français, de façon claire et utile, en 1 à 3 phrases." },
+      openConv: null, friendMode: "suggestions", seeded: false,
+      bot: { enabled: true, style: "naturel" },
+      menuView: "hub",
+      market: [
+        { id: "m1", title: "Téléphone Tecno Spark 10", price: "65 000 FCFA", place: "N’Djamena", owner: "Amine", letter: "A", photo: null },
+        { id: "m2", title: "Sac à main en cuir", price: "12 000 FCFA", place: "Moursal", owner: "Sarah", letter: "S", photo: null },
+        { id: "m3", title: "Cours de maths (niveau lycée)", price: "5 000 FCFA/h", place: "En ligne", owner: "Malik", letter: "M", photo: null }
+      ],
+      news: [
+        { id: "n1", title: "FUSUS ouvre les groupes et les événements", source: "Équipe FUSUS", ts: Date.now() - 3600000, body: "Tu peux maintenant créer un groupe, inviter des amis et organiser un événement." },
+        { id: "n2", title: "Les stories s’affichent désormais au premier rang", source: "Équipe FUSUS", ts: Date.now() - 7200000, body: "Ta nouvelle story apparaît juste après le bouton « + »." },
+        { id: "n3", title: "Nouveau thème bleu clair", source: "Équipe FUSUS", ts: Date.now() - 14400000, body: "L’interface adopte un bleu plus clair, plus doux à l’œil." }
+      ],
+      guessBest: null, rps: { w: 0, l: 0 },
+      storyFirst: true,
+      ai: { url: "", key: "", model: "gpt-4o-mini" }
+    };
+  }
+  var state = defaults();
+
+  function load() {
+    try {
+      var raw = localStorage.getItem(KEY), d = raw ? JSON.parse(raw) : null;
+      if (d && typeof d === "object") {
+        var base = defaults();
+        for (var k in base) { if (d[k] !== undefined && d[k] !== null) state[k] = d[k]; }
+      } else {
+        /* migration depuis l'ancienne version (nom, photo, stories, messages) */
+        var o = localStorage.getItem(OLD), od = o ? JSON.parse(o) : null;
+        if (od && typeof od === "object") {
+          if (typeof od.name === "string") state.name = od.name;
+          if (typeof od.avatar === "string") state.avatar = od.avatar;
+          if (od.stories instanceof Array) state.stories = od.stories;
+          if (od.posts instanceof Array) each(od.posts, function (p) {
+            state.posts.push({ id: uid("p"), author: state.name || "Mon profil", letter: myInitials(), avatar: state.avatar, text: p.text || "", photo: p.photo || null, ts: Date.now(), likes: 0, liked: false, comments: [], mine: true });
+          });
+          if (od.messages instanceof Array && od.messages.length) {
+            state.convs[0].msgs = od.messages.map(function (m) { return { me: !!m.me, text: m.text, ts: m.at || Date.now() }; });
+          }
+        }
+      }
+    } catch (e) {}
+  }
+  function serialize() {
+    var copy;
+    try { copy = JSON.parse(JSON.stringify(state)); } catch (e) { copy = state; }
+    each(copy.posts || [], function (p) { if (p.videoTemp) { p.video = null; p.videoMissing = true; } });
+    return JSON.stringify(copy);
+  }
+  function save() {
+    try { localStorage.setItem(KEY, serialize()); }
+    catch (e) {
+      try {
+        var c2 = JSON.parse(serialize());
+        c2.videos = []; c2.stories = [];
+        each(c2.posts || [], function (p) { if (p.photo) { p.photo = null; } });
+        localStorage.setItem(KEY, JSON.stringify(c2));
+      } catch (e2) {}
+    }
+  }
+  function ensureAssistantConv() {
+    var found = null;
+    each(state.convs, function (c) { if (c.id === "phoenix") found = c; });
+    if (found) { found.assistant = true; return found; }
+    var c = { id: "phoenix", name: (state.assistant && state.assistant.name) || "Phoenix AI", letter: "P", assistant: true, msgs: [] };
+    state.convs.unshift(c);
+    save();
+    return c;
+  }
+  function seed() {
+    if (state.seeded) return;
+    state.seeded = true;
+    if (!state.notifications.length) {
+      state.notifications = [
+        { id: uid("n"), icon: "👍", text: "Amine a aimé ta publication", ts: Date.now() - 1200000, read: false },
+        { id: uid("n"), icon: "🤝", text: "Nadia veut t’ajouter comme ami", ts: Date.now() - 5400000, read: false },
+        { id: uid("n"), icon: "🎉", text: "Bienvenue sur FUSUS ! Complète ton profil pour commencer.", ts: Date.now() - 86400000, read: true }
+      ];
+    }
+    var seededPosts = [
+      { author: "Amine", text: "Nouvelle version de FUSUS, l’interface est vraiment fluide 🔥", mins: 25, likes: 14 },
+      { author: "Sarah", text: "Qui est partant pour un groupe sur la tech à N’Djamena ? 💡", mins: 90, likes: 9 },
+      { author: "Malik", text: "Photo du jour au bord du Chari 🌅", mins: 180, likes: 23 },
+      { author: "Nadia", text: "Astuce : touche ton avatar pour ajouter une photo de profil 😉", mins: 300, likes: 6 }
+    ];
+    each(seededPosts, function (s) {
+      state.posts.push({ id: uid("p"), author: s.author, letter: initials(s.author), avatar: null, text: s.text, photo: null, ts: Date.now() - s.mins * 60000, likes: s.likes, liked: false, comments: [], mine: false, demo: true });
+    });
+    state.groups = [
+      { id: uid("g"), name: "Tech N’Djamena", members: 128, joined: false },
+      { id: uid("g"), name: "Entraide scolaire Tchad", members: 342, joined: false },
+      { id: uid("g"), name: "Cuisine & saveurs", members: 76, joined: false }
+    ];
+    state.events = [
+      { id: uid("e"), title: "Meetup développeurs", date: new Date(Date.now() + 3 * 86400000).toISOString().slice(0, 10), place: "N’Djamena", going: 42, joined: false },
+      { id: uid("e"), title: "Tournoi de foot inter-quartiers", date: new Date(Date.now() + 9 * 86400000).toISOString().slice(0, 10), place: "Stade municipal", going: 87, joined: false }
+    ];
+    save();
+  }
+
+  /* ------------------------- avatars & images ------------------------- */
+  function paintAvatar(node, src, letter) {
+    if (!node) return;
+    if (src) {
+      node.textContent = "";
+      node.style.backgroundImage = 'url("' + src + '")';
+      node.style.backgroundSize = "cover";
+      node.style.backgroundPosition = "center";
+      node.style.backgroundRepeat = "no-repeat";
+      node.style.color = "transparent";
+    } else {
+      node.style.backgroundImage = "";
+      if (letter !== undefined && letter !== null) node.textContent = String(letter);
+    }
+  }
+  function makeAvatar(src, letter, size) {
+    var a = el("div", "avatar");
+    paintAvatar(a, src, letter);
+    if (size) { a.style.width = size + "px"; a.style.height = size + "px"; }
+    return a;
+  }
+  function shrink(file, max, cb) {
+    var r = new FileReader();
+    r.onload = function () {
+      var data = String(r.result || "");
+      try {
+        var img = new Image();
+        img.onload = function () {
+          try {
+            var w0 = img.width || max, h0 = img.height || max;
+            var ratio = Math.min(1, max / Math.max(w0, h0));
+            var c = doc.createElement("canvas");
+            c.width = Math.max(1, Math.round(w0 * ratio));
+            c.height = Math.max(1, Math.round(h0 * ratio));
+            var ctx = c.getContext("2d");
+            if (!ctx) { cb(data); return; }
+            ctx.drawImage(img, 0, 0, c.width, c.height);
+            cb(c.toDataURL("image/jpeg", 0.82));
+          } catch (e) { cb(data); }
+        };
+        img.onerror = function () { cb(data); };
+        img.src = data;
+      } catch (e) { cb(data); }
+    };
+    r.onerror = function () { alert("Impossible de lire ce fichier."); };
+    r.readAsDataURL(file);
+  }
+  function pickFile(accept, cb) {
+    var inp = doc.createElement("input");
+    inp.type = "file"; inp.accept = accept; inp.style.display = "none";
+    doc.body.appendChild(inp);
+    inp.onchange = function () {
+      var f = inp.files && inp.files[0];
+      if (f) cb(f);
+      if (inp.parentNode) inp.parentNode.removeChild(inp);
+    };
+    inp.click();
+  }
+  function pickImage(cb) { pickFile("image/*", cb); }
+
+  /* ------------------------- notifications ------------------------- */
+  function notify(icon, text) {
+    state.notifications.unshift({ id: uid("n"), icon: icon || "🔔", text: text, ts: Date.now(), read: false });
+    if (state.notifications.length > 80) state.notifications.length = 80;
+    save();
+    var sec = $("notifications");
+    if (sec && sec.className.indexOf("active") !== -1) renderNotifications();
+  }
+
+  /* ------------------------- SVG des boutons (identiques au design) ------------------------- */
+  var ICON = {
+    like: '<svg class="ui-icon" style="display:inline-block;vertical-align:middle" viewBox="0 0 24 24"><path d="M7 10v11H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2zm0 0 5-8c2 0 3 2 2 4l-1 4h6a2 2 0 0 1 2 2l-2 7a2 2 0 0 1-2 2H7"/></svg>',
+    comment: '<svg class="ui-icon" style="display:inline-block;vertical-align:middle" viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-9 8.5 9.5 9.5 0 0 1-4-.9L3 21l1.9-4.4A8.2 8.2 0 0 1 3 11.5 8.5 8.5 0 0 1 12 3a8.5 8.5 0 0 1 9 8.5Z"/></svg>',
+    share: '<svg class="ui-icon" style="display:inline-block;vertical-align:middle" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M5 13v7h14v-7"/></svg>',
+    save: '<svg class="ui-icon" style="display:inline-block;vertical-align:middle" viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1Z"/></svg>',
+    trash: '<svg class="ui-icon" style="display:inline-block;vertical-align:middle" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3m-8 0 1 13h8l1-13"/></svg>'
+  };
+  function saveBtn(handler) {
+    var b = doc.createElement("button");
+    b.type = "button";
+    b.innerHTML = ICON.save;
+    b.title = "Enregistrer";
+    b.setAttribute("aria-label", "Enregistrer");
+    b.setAttribute("data-save", "1");
+    b.onclick = handler;
+    return b;
+  }
+  function iconBtn(kind, label, handler) {
+    var b = doc.createElement("button");
+    b.type = "button";
+    b.innerHTML = ICON[kind] + " " + label;
+    b.onclick = handler;
+    return b;
+  }
+
+  /* ------------------------- publication (carte) ------------------------- */
+  function findPost(id) { for (var i = 0; i < state.posts.length; i++) if (state.posts[i].id === id) return state.posts[i]; return null; }
+
+  function isSaved(id) { for (var i = 0; i < state.saved.length; i++) if (state.saved[i] === id) return true; return false; }
+
+  function postNode(p) {
+    var post = el("article", "card post");
+    post.setAttribute("data-pid", p.id);
+    post.setAttribute("data-dyn", "1");
+    if (p.mine) post.setAttribute("data-mine", "1");
+    var head = el("div", "post-head");
+    head.appendChild(makeAvatar(p.avatar, p.letter || initials(p.author), 40));
+    var meta = el("div");
+    meta.appendChild(el("div", "name", p.author));
+    meta.appendChild(el("div", "muted", ago(p.ts)));
+    head.appendChild(meta);
+    post.appendChild(head);
+    var hasMedia = !!(p.photo || p.video || p.videoMissing);
+    if (hasMedia) {
+      if (p.photo) { var im = el("img", "post-photo"); im.src = p.photo; post.appendChild(im); }
+      else if (p.video) {
+        var vd = doc.createElement("video");
+        vd.src = p.video; vd.controls = true; vd.setAttribute("playsinline", "playsinline");
+        vd.className = "post-photo"; vd.style.background = "#000";
+        post.appendChild(vd);
+      } else if (p.videoMissing) {
+        var miss = el("div", "friend-empty", "🎬 Vidéo publiée lors d’une session précédente : le fichier n’est pas conservé sur l’appareil (trop lourd). Republie-la si besoin.");
+        miss.style.padding = "18px 14px";
+        post.appendChild(miss);
+      }
+      if (p.text) {
+        var cap = el("div", "post-body", p.text);
+        cap.style.fontSize = "14px";
+        post.appendChild(cap);
+      }
+    } else if (p.text) {
+      post.appendChild(el("div", "post-body", p.text));
+    }
+    var stats = el("div", "post-stats");
+    stats.appendChild(el("span", null, "👍 " + (p.likes || 0)));
+    var nbC = (p.comments && p.comments.length) || 0;
+    stats.appendChild(el("span", null, plural(nbC, "commentaire", "commentaires")));
+    if (p.shared) stats.appendChild(el("span", null, "↗ " + plural(p.shared, "partage", "partages")));
+    post.appendChild(stats);
+
+    var btns = el("div", "post-buttons");
+    var likeB = iconBtn("like", "J’aime", function () { toggleLike(p, post); });
+    if (p.liked) likeB.className = "liked";
+    btns.appendChild(likeB);
+    btns.appendChild(iconBtn("comment", "Commenter", function () { toggleArea(post); }));
+    btns.appendChild(iconBtn("share", "Partager", function () { sharePost(p, post); }));
+    btns.appendChild(saveBtn(function () { toggleSave(p, this); }));
+    post.appendChild(btns);
+
+    var area = el("div", "comment-area");
+    var inp = el("input"); inp.type = "text"; inp.placeholder = "Écris un commentaire..."; inp.maxLength = 300;
+    var send = el("button", "primary", "Envoyer"); send.type = "button";
+    var doSend = function () {
+      var t = trim(inp.value); if (!t) { inp.focus(); return; }
+      p.comments = p.comments || [];
+      p.comments.push({ who: state.name || "Moi", text: t.slice(0, 300) });
+      inp.value = "";
+      var list = post.querySelector(".comments");
+      if (list) list.appendChild(el("div", "comment", (state.name || "Moi") + " : " + t.slice(0, 300)));
+      refreshStats(p, post);
+      save();
+      try { cloudAddComment(p, t.slice(0, 300)); } catch (e) {}
+      notify("💬", (state.name || "Quelqu’un") + " a commenté une publication");
+    };
+    send.onclick = doSend;
+    inp.onkeydown = function (e) { if (e.key === "Enter" || e.keyCode === 13) { e.preventDefault(); doSend(); } };
+    area.appendChild(inp); area.appendChild(send);
+    post.appendChild(area);
+
+    var list2 = el("div", "comments");
+    each(p.comments || [], function (c) { list2.appendChild(el("div", "comment", c.who + " : " + c.text)); });
+    post.appendChild(list2);
+    if (p.mine) {
+      var hint = el("div", "muted", "Ta publication");
+      hint.style.padding = "0 14px";
+      post.appendChild(hint);
+      var del = el("button", "primary", "Supprimer la publication"); del.type = "button";
+      del.style.margin = "8px 14px 14px";
+      del.onclick = function () {
+        if (!confirm("Supprimer cette publication ?")) return;
+        state.posts = state.posts.filter(function (x) { return x.id !== p.id; });
+        state.saved = state.saved.filter(function (x) { return x !== p.id; });
+        if (post.parentNode) post.parentNode.removeChild(post);
+        save(); renderProfileExtra(); renderMemories(); renderSaved(); renderExplore();
+        try { cloudDeletePost(p); } catch (e) {}
+      };
+      post.appendChild(del);
+    }
+    return post;
+  }
+  function refreshStats(p, post) {
+    var wrap = post.querySelector(".post-stats");
+    if (!wrap) return;
+    var spans = wrap.querySelectorAll("span");
+    if (spans[0]) spans[0].textContent = "👍 " + (p.likes || 0);
+    var n = (p.comments && p.comments.length) || 0;
+    if (spans[1]) spans[1].textContent = plural(n, "commentaire", "commentaires");
+    var sh = p.shared || 0;
+    var third = spans[2];
+    if (sh > 0) {
+      if (!third) { third = el("span"); wrap.appendChild(third); }
+      third.textContent = "↗ " + plural(sh, "partage", "partages");
+    } else if (third && third.parentNode) {
+      third.parentNode.removeChild(third);
+    }
+  }
+  function toggleLike(p, post) {
+    p.liked = !p.liked;
+    p.likes = Math.max(0, (p.likes || 0) + (p.liked ? 1 : -1));
+    var b = post.querySelector(".post-buttons button");
+    if (b) b.className = p.liked ? "liked" : "";
+    refreshStats(p, post);
+    save();
+    try { cloudSyncLike(p); } catch (e) {}
+    if (p.liked && !p.mine) notify("👍", (state.name || "Quelqu’un") + " a aimé la publication de " + p.author);
+  }
+  function toggleArea(post) {
+    var area = post.querySelector(".comment-area");
+    if (!area) return;
+    area.style.display = area.style.display === "flex" ? "none" : "flex";
+    if (area.style.display === "flex") { var i = area.querySelector("input"); if (i) try { i.focus(); } catch (e) {} }
+  }
+  function toggleSave(p, btn) {
+    if (isSaved(p.id)) {
+      state.saved = state.saved.filter(function (x) { return x !== p.id; });
+      if (btn) btn.className = "";
+    } else {
+      state.saved.unshift(p.id);
+      if (btn) btn.className = "liked";
+      notify("🔖", "Publication enregistrée dans « Enregistrements »");
+    }
+    save();
+    renderSaved();
+  }
+  function sharePost(p, post) {
+    p.shared = (p.shared || 0) + 1;
+    refreshStats(p, post);
+    save();
+    var text = (p.author + " sur FUSUS : " + (p.text || ""));
+    try {
+      if (navigator.share) { navigator.share({ title: "FUSUS", text: text }).catch(function () {}); return; }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { alert("Publication copiée."); }).catch(function () { alert("Partage indisponible."); });
+        return;
+      }
+    } catch (e) {}
+    alert("Publication partagée (compteur +1).");
+  }
+
+  /* ------------------------- fil d'accueil ------------------------- */
+  function wireStaticPost(node) {
+    if (!node || node.getAttribute("data-wired") === "1") return;
+    node.setAttribute("data-wired", "1");
+    var pid = node.getAttribute("data-pid") || "welcome";
+    node.setAttribute("data-pid", pid);
+    if (!findPost(pid)) {
+      var body = node.querySelector(".post-body");
+      var nm = node.querySelector(".post-head .name");
+      var sp = node.querySelectorAll(".post-stats span");
+      var likes = 12;
+      if (sp[0]) { var m = String(sp[0].textContent).match(/\d+/); if (m) likes = parseInt(m[0], 10); }
+      state.posts.push({ id: pid, author: nm ? nm.textContent : "FUSUS", letter: "F", avatar: null, text: body ? body.textContent : "", photo: null, ts: Date.now(), likes: likes, liked: false, comments: [], mine: false, fixed: true });
+      save();
+    }
+    var p = findPost(pid);
+    var btns = node.querySelector(".post-buttons");
+    if (btns && !btns.querySelector("[data-save]")) {
+      var likeB = btns.querySelector("button");
+      if (likeB) { likeB.onclick = function () { toggleLike(p, node); }; likeB.setAttribute("onclick", ""); }
+      var all_b = btns.querySelectorAll("button");
+      if (all_b[1]) { all_b[1].onclick = function () { toggleArea(node); }; all_b[1].setAttribute("onclick", ""); }
+      if (all_b[2]) { all_b[2].onclick = function () { sharePost(p, node); }; all_b[2].setAttribute("onclick", ""); }
+      var saveB = saveBtn(function () { toggleSave(p, this); });
+      saveB.setAttribute("data-save", "1");
+      btns.appendChild(saveB);
+    }
+    var area = node.querySelector(".comment-area");
+    if (area && area.getAttribute("data-wired") !== "1") {
+      area.setAttribute("data-wired", "1");
+      var inp = area.querySelector("input"), send = area.querySelector("button");
+      var doSend = function () {
+        var t = trim(inp.value); if (!t) { inp.focus(); return; }
+        p.comments = p.comments || [];
+        p.comments.push({ who: state.name || "Moi", text: t.slice(0, 300) });
+        inp.value = "";
+        var list = node.querySelector(".comments");
+        if (list) list.appendChild(el("div", "comment", (state.name || "Moi") + " : " + t.slice(0, 300)));
+        refreshStats(p, node); save();
+        notify("💬", (state.name || "Quelqu’un") + " a commenté une publication");
+      };
+      if (send) { send.onclick = doSend; send.setAttribute("onclick", ""); }
+      if (inp) inp.onkeydown = function (e) { if (e.key === "Enter" || e.keyCode === 13) { e.preventDefault(); doSend(); } };
+    }
+    if (p && p.liked && btns) { var b0 = btns.querySelector("button"); if (b0) b0.className = "liked"; }
+  }
+  function renderFeed() {
+    var feed = $("feed");
+    if (!feed) return;
+    /* 1. on retire toute copie de mes publications (le fil se reconstruit sans doublon) */
+    each(all("article.post[data-dyn]", feed), function (n) { if (n.parentNode) n.parentNode.removeChild(n); });
+    /* 2. on branche le post de bienvenue (une seule fois) */
+    each(all("article.post", feed), function (n) { if (!n.getAttribute("data-dyn")) wireStaticPost(n); });
+    /* 3. mes publications, de la plus récente à la plus ancienne */
+    /* le post de bienvenue reste le nœud statique d’origine : on ne le duplique pas */
+    var mine = state.posts.filter(function (p) { return !p.fixed; });
+    mine.sort(function (a, b) { return b.ts - a.ts; });
+    var anchor = feed.querySelector("article.post");
+    each(mine, function (p) {
+      each(all("article.post[data-pid='" + p.id + "']", feed), function (n) { if (n.parentNode) n.parentNode.removeChild(n); });
+      var node = postNode(p);
+      if (anchor) feed.insertBefore(node, anchor); else feed.appendChild(node);
+    });
+  }
+  function renderStories() {
+    paintStoryAddCard();
+    each(all(".story[data-fusus-story]"), function (n) { if (n.parentNode) n.parentNode.removeChild(n); });
+    var addCard = doc.querySelector(".story.add");
+    if (!addCard || !addCard.parentNode) return;
+    var parent = addCard.parentNode;
+    /* la plus récente d'abord, collée à la carte « + » (le premier rang) */
+    for (var idx = state.stories.length - 1; idx >= 0; idx--) {
+      var st = state.stories[idx];
+      var stUrl = typeof st === "string" ? st : (st && st.url);
+      if (!stUrl) continue;
+      var stName = typeof st === "string" ? "Ma story" : (st.name || "Story");
+      var stMine = typeof st === "string" ? true : !!st.mine;
+      var box = el("div", "story");
+      box.setAttribute("data-fusus-story", "1");
+      box.style.backgroundImage = 'url("' + stUrl + '")';
+      box.style.backgroundSize = "cover";
+      box.style.backgroundPosition = "center";
+      box.title = stMine ? "Ma story — toucher pour supprimer" : ("Story de " + stName + " — visible 24 h");
+      box.appendChild(el("strong", null, stName));
+      (function (i, isMine) {
+        box.onclick = function () {
+          if (!isMine) { notify("👀", "Story d’un autre membre, visible 24 h"); return; }
+          if (confirm("Supprimer cette story ?")) { state.stories.splice(i, 1); save(); renderStories(); }
+        };
+      })(idx, stMine);
+      if (state.storyFirst === false) parent.appendChild(box);
+      else parent.insertBefore(box, addCard.nextSibling);
+    }
+    if (state.storyFirst !== false) { var strip = doc.querySelector(".stories"); if (strip) { try { strip.scrollLeft = 0; } catch (e) {} } }
+  }
+  function addStory() {
+    pickImage(function (file) {
+      shrink(file, 900, function (src) {
+        state.stories.push(src); save(); renderStories();
+        try { cloudAddStory(src); } catch (e) {}
+        notify("📸", "Ta story a été publiée");
+      });
+    });
+  }
+  /* ---------- composeur : photo ou vidéo + légende ---------- */
+  var pendingMedia = null;   /* { type:'image'|'video', src, temp } */
+
+  function mediaPreview() {
+    var prev = $("preview");
+    if (!prev) return;
+    clear(prev);
+    var cap = $("captionWrap");
+    if (cap && cap.parentNode) cap.parentNode.removeChild(cap);
+    if (!pendingMedia) return;
+
+    if (pendingMedia.type === "image") {
+      var img = doc.createElement("img");
+      img.className = "post-photo";
+      img.style.marginTop = "12px";
+      img.src = pendingMedia.src;
+      prev.appendChild(img);
+    } else {
+      var v = doc.createElement("video");
+      v.src = pendingMedia.src;
+      v.controls = true;
+      v.setAttribute("playsinline", "playsinline");
+      v.className = "post-photo";
+      v.style.marginTop = "12px";
+      v.style.background = "#000";
+      prev.appendChild(v);
+    }
+    /* champ de légende, juste sous la photo ou la vidéo */
+    var wrap = el("div");
+    wrap.id = "captionWrap";
+    wrap.style.marginTop = "10px";
+    var capIn = doc.createElement("input");
+    capIn.id = "captionText";
+    capIn.type = "text";
+    capIn.maxLength = 300;
+    capIn.placeholder = "Écris une légende…";
+    capIn.style.width = "100%";
+    capIn.style.border = "0";
+    capIn.style.background = "var(--bg)";
+    capIn.style.borderRadius = "10px";
+    capIn.style.padding = "11px 14px";
+    capIn.style.outline = "0";
+    capIn.style.font = "inherit";
+    wrap.appendChild(capIn);
+    var del = el("button", "secondary", "Retirer");
+    del.type = "button";
+    del.style.marginTop = "8px";
+    del.onclick = function () {
+      pendingMedia = null;
+      var prev2 = $("preview"); if (prev2) clear(prev2);
+      var c2 = $("captionWrap"); if (c2 && c2.parentNode) c2.parentNode.removeChild(c2);
+      var ph = $("photo"); if (ph) { try { ph.value = ""; } catch (e) {} }
+    };
+    wrap.appendChild(del);
+    prev.appendChild(wrap);
+    try { capIn.focus(); } catch (e) {}
+  }
+
+  function handleMedia(file) {
+    if (!file) { pendingMedia = null; mediaPreview(); return; }
+    var isImage = String(file.type || "").indexOf("image") === 0;
+    var isVideo = String(file.type || "").indexOf("video") === 0;
+    if (!isImage && !isVideo) { alert("Choisis une image ou une vidéo."); return; }
+    if (isImage) {
+      shrink(file, 900, function (src) {
+        pendingMedia = { type: "image", src: src, temp: false };
+        mediaPreview();
+      });
+      return;
+    }
+    /* vidéo : on garde la vidéo légère dans la sauvegarde, sinon en mémoire pour la session */
+    if (file.size <= 1500000) {
+      var r = new FileReader();
+      r.onload = function () {
+        pendingMedia = { type: "video", src: String(r.result || ""), temp: false };
+        mediaPreview();
+      };
+      r.readAsDataURL(file);
+    } else {
+      var url = URL.createObjectURL(file);
+      pendingMedia = { type: "video", src: url, temp: true };
+      mediaPreview();
+    }
+  }
+
+  function setupComposer() {
+    var old = $("photo");
+    if (!old || old.getAttribute("data-fu-composer") === "1") return;
+    var inp = old.cloneNode(true);
+    inp.setAttribute("data-fu-composer", "1");
+    inp.setAttribute("accept", "image/*,video/*");
+    inp.title = "Ajouter une photo ou une vidéo";
+    old.parentNode.replaceChild(inp, old);
+    inp.onchange = function () { handleMedia(inp.files && inp.files[0]); };
+  }
+
+  window.publish = function () {
+    var input = $("postText");
+    var capIn = $("captionText");
+    var text = trim(input && input.value ? input.value : "") || trim(capIn && capIn.value ? capIn.value : "");
+    if (!text && !pendingMedia) { alert("Écris un message ou ajoute une photo / une vidéo."); return; }
+    var p = {
+      id: uid("p"), author: state.name || "Mon profil", letter: myInitials(), avatar: state.avatar,
+      text: text, photo: null, video: null, videoTemp: false, ts: Date.now(),
+      likes: 0, liked: false, comments: [], mine: true
+    };
+    if (pendingMedia && pendingMedia.type === "image") p.photo = pendingMedia.src;
+    if (pendingMedia && pendingMedia.type === "video") { p.video = pendingMedia.src; p.videoTemp = !!pendingMedia.temp; }
+    state.posts.unshift(p);
+    var feed = $("feed");
+    if (feed) {
+      var anchor = feed.querySelector("article.post");
+      var node = postNode(p);
+      if (anchor) feed.insertBefore(node, anchor); else feed.appendChild(node);
+    }
+    save();
+    if (input) input.value = "";
+    pendingMedia = null;
+    mediaPreview();
+    var ph = $("photo"); if (ph) { try { ph.value = ""; } catch (e) {} }
+    notify("📝", "Ta publication a été mise en ligne");
+    renderProfileExtra(); renderMemories(); renderExplore(); renderNotifications();
+    try {
+      if (!cloudPushPost(p)) notify("📴", "Publication gardée sur cet appareil. Connecte-toi pour la partager avec tes amis.");
+    } catch (e) {}
+  };
+
+  /* ------------------------- PROFIL ------------------------- */
+  function myAvatarNodes() { return all("#profile .avatar, .composer-top .avatar, .story.add .story-avatar"); }
+  function paintStoryAddCard() {
+    var card = doc.querySelector(".story.add");
+    if (!card) return;
+    if (state.avatar) {
+      card.className = "story add has-photo";
+      card.style.backgroundImage = 'url("' + state.avatar + '")';
+    } else {
+      card.className = "story add";
+      card.style.backgroundImage = "";
+    }
+  }
+  function applyProfile() {
+    var nm = trim(state.name) || "Mon profil";
+    state.name = nm;
+    try { displayName = nm; } catch (e) {}
+    each(myAvatarNodes(), function (n) { paintAvatar(n, state.avatar, myInitials()); });
+    var prof = $("profile");
+    if (prof) { var h = prof.querySelector("h2"); if (h) h.textContent = nm; }
+    var sn = $("settingName");
+    if (sn && sn.value !== nm) sn.value = nm;
+    var sb = $("settingBio"); if (sb && state.bio && !sb.value) sb.value = state.bio;
+    paintStoryAddCard();
+  }
+  function chooseMyPhoto() {
+    pickImage(function (file) {
+      shrink(file, 320, function (src) {
+        state.avatar = src; save();
+        each(state.posts, function (p) { if (p.mine) p.avatar = src; });
+        try { cloudSaveAvatar(src); } catch (e) {}
+        applyProfile(); renderFeed(); renderProfileExtra();
+        notify("🖼️", "Ta photo de profil a été mise à jour");
+      });
+    });
+  }
+  function afterNameChange() {
+    var nm = trim(state.name) || "Mon profil";
+    each(state.posts, function (p) { if (p.mine) { p.author = nm; p.letter = myInitials(); p.avatar = state.avatar; } });
+    save();
+    try { cloudSaveProfile({ full_name: nm, bio: state.bio || null }); } catch (e) {}
+    applyProfile(); renderFeed(); renderProfileExtra(); renderMemories(); renderSaved(); renderExplore();
+  }
+  window.editName = function () {
+    var n = prompt("Quel nom souhaites-tu afficher ?", state.name || "Mon profil");
+    if (n !== null) {
+      n = trim(n).slice(0, 40);
+      if (n) { state.name = n; afterNameChange(); }
+    }
+    if (!state.avatar && confirm("Veux-tu aussi ajouter une photo de profil ?")) chooseMyPhoto();
+  };
+  function renderProfileExtra() {
+    var sec = $("profile");
+    if (!sec) return;
+    var old = $("profileExtra");
+    if (old && old.parentNode) old.parentNode.removeChild(old);
+    var mine = state.posts.filter(function (p) { return p.mine; });
+    var friends = state.people.filter(function (p) { return p.state === "friend"; });
+    var likes = 0;
+    each(mine, function (p) { likes += (p.likes || 0); });
+    var card = el("div", "card cardpad");
+    card.id = "profileExtra";
+    card.style.marginTop = "14px";
+    var stats = el("div");
+    stats.style.display = "flex"; stats.style.gap = "8px"; stats.style.marginBottom = "16px"; stats.style.flexWrap = "wrap";
+    var data = [[mine.length, "Publications"], [friends.length, "Amis"], [state.stories.length, "Stories"], [likes, "J’aime reçus"]];
+    each(data, function (row) {
+      var b = el("div");
+      b.style.flex = "1 1 70px";
+      b.style.background = "var(--blue-soft)";
+      b.style.borderRadius = "10px";
+      b.style.padding = "10px 6px";
+      b.style.textAlign = "center";
+      var v = el("div", null, String(row[0]));
+      v.style.fontWeight = "700"; v.style.fontSize = "19px"; v.style.color = "var(--navy)";
+      var l = el("div", "muted", row[1]);
+      l.style.fontSize = "12px";
+      b.appendChild(v); b.appendChild(l);
+      stats.appendChild(b);
+    });
+    card.appendChild(stats);
+    card.appendChild(el("div", "section-title", "Mes publications"));
+    if (!mine.length) {
+      card.appendChild(el("div", "friend-empty", "Tu n’as pas encore publié. Écris ton premier message depuis l’accueil."));
+    } else {
+      mine.sort(function (a, b) { return b.ts - a.ts; });
+      each(mine, function (p) { card.appendChild(postNode(p)); });
+    }
+    var b2 = el("button", "primary", "Changer ma photo de profil"); b2.type = "button";
+    b2.style.marginTop = "12px";
+    b2.onclick = chooseMyPhoto;
+    card.appendChild(b2);
+    sec.appendChild(card);
+  }
+
+  /* ------------------------- NOTIFICATIONS ------------------------- */
+  function renderNotifications() {
+    var sec = $("notifications");
+    if (!sec) return;
+    var card = sec.querySelector(".card");
+    if (!card) return;
+    if (!$("notifBox")) {
+      clear(card);
+      card.className = "card cardpad";
+      card.appendChild(el("h2", null, "Notifications"));
+      var tools = el("div", "friend-tabs");
+      var b1 = el("button", "primary", "Tout marquer comme lu"); b1.type = "button";
+      b1.onclick = function () { each(state.notifications, function (n) { n.read = true; }); save(); renderNotifications(); };
+      var b2 = el("button", "secondary", "Tout effacer"); b2.type = "button";
+      b2.onclick = function () {
+        if (!state.notifications.length) return;
+        if (!confirm("Effacer toutes les notifications ?")) return;
+        state.notifications = []; save(); renderNotifications();
+      };
+      tools.appendChild(b1); tools.appendChild(b2);
+      card.appendChild(tools);
+      var box = el("div"); box.id = "notifBox";
+      card.appendChild(box);
+    }
+    var box = $("notifBox");
+    clear(box);
+    if (!state.notifications.length) { box.appendChild(el("div", "friend-empty", "Aucune notification pour le moment.")); return; }
+    each(state.notifications, function (n) {
+      var row = el("div", "friend-row");
+      if (n.read) row.style.opacity = "0.6";
+      row.appendChild(makeAvatar(null, n.icon || "🔔", 40));
+      var meta = el("div", "friend-meta");
+      meta.appendChild(el("b", null, n.text));
+      meta.appendChild(el("div", "muted", ago(n.ts)));
+      row.appendChild(meta);
+      box.appendChild(row);
+    });
+  }
+
+  /* ------------------------- DÉCOUVRIR ------------------------- */
+  function renderExplore() {
+    var sec = $("explore");
+    if (!sec) return;
+    var card = sec.querySelector(".card");
+    if (!card) return;
+    if (!$("expBox")) {
+      clear(card);
+      card.className = "card cardpad";
+      card.appendChild(el("h2", null, "Découvrir"));
+      card.appendChild(el("p", "muted", "Publications de la communauté et personnes à suivre."));
+      var inp = el("input", "search");
+      inp.id = "expSearch"; inp.type = "text";
+      inp.placeholder = "Rechercher une publication ou une personne...";
+      inp.style.width = "100%"; inp.style.fontSize = "15px"; inp.style.marginBottom = "10px";
+      inp.oninput = function () { fillExplore(); };
+      card.appendChild(inp);
+      var box = el("div"); box.id = "expBox";
+      card.appendChild(box);
+    }
+    fillExplore();
+  }
+  function fillExplore() {
+    var box = $("expBox");
+    if (!box) return;
+    clear(box);
+    var q = trim(($("expSearch") || {}).value || "").toLowerCase();
+    var people = state.people.filter(function (p) {
+      if (p.state === "friend") return false;
+      return !q || p.name.toLowerCase().indexOf(q) !== -1;
+    });
+    if (people.length) {
+      box.appendChild(el("div", "section-title", "Personnes"));
+      each(people, function (p) {
+        var row = el("div", "friend-row");
+        row.appendChild(makeAvatar(null, p.letter, 44));
+        var meta = el("div", "friend-meta");
+        meta.appendChild(el("b", null, p.name));
+        meta.appendChild(el("div", "muted", p.state === "request" ? "Demande reçue" : p.state === "sent" ? "Demande envoyée" : "Suggestion d’ami"));
+        row.appendChild(meta);
+        var b = el("button", null, p.state === "request" ? "Accepter" : p.state === "sent" ? "Envoyée" : "Ajouter");
+        b.type = "button";
+        if (p.state === "sent") b.disabled = true;
+        if (p.state === "request") b.className = "accept";
+        b.onclick = function () {
+          if (p.state === "request") { p.state = "friend"; notify("🤝", p.name + " est maintenant ton ami"); }
+          else if (p.state === "suggestion") { p.state = "sent"; notify("📨", "Demande d’ami envoyée à " + p.name); }
+          save(); fillExplore(); renderFriends();
+        };
+        row.appendChild(b);
+        box.appendChild(row);
+      });
+    }
+    var posts = state.posts.filter(function (p) {
+      if (p.mine || p.fixed) return false;
+      return !q || String(p.text || "").toLowerCase().indexOf(q) !== -1 || String(p.author).toLowerCase().indexOf(q) !== -1;
+    });
+    box.appendChild(el("div", "section-title", "Publications"));
+    if (!posts.length) { box.appendChild(el("div", "friend-empty", "Aucun résultat.")); return; }
+    posts.sort(function (a, b) { return b.ts - a.ts; });
+    each(posts, function (p) { box.appendChild(postNode(p)); });
+  }
+
+  /* ------------------------- MESSAGES ------------------------- */
+  /* ------------------------- BOTS : moteur de conversation ------------------------- */
+  var PERSONA = {
+    Amine: { emo: "😄", fin: [" Franchement, ça me fait plaisir de discuter.", "", "", " Tu me diras !", ""] },
+    Sarah: { emo: "🙂", fin: [" Et toi, tu en penses quoi ?", "", "", " Ça m’intéresse d’avoir ton avis.", ""] },
+    Malik: { emo: "👍", fin: ["", " Voilà.", ""] },
+    Nadia: { emo: "😍", fin: [" Trop bien !", "", "", " J’adore !", ""] }
+  };
+  function persona(name) { return PERSONA[name] || { emo: "🙂", fin: [""] }; }
+  var INTENTS = [
+    { test: /^(salut|bonjour|bonsoir|salam|hello|hey|coucou|yo)\b/i,
+      rep: ["Salut {me} ! Content de te lire {emo}", "Bonjour {me} ! Comment tu vas aujourd’hui ?", "Hey {me} ! Ça fait plaisir de discuter {emo}", "Salam {me} ! Ça va ?"] },
+    { test: /(ça va|ca va|comment tu vas|tu vas bien|comment vas|la forme)/i,
+      rep: ["Ça va bien merci, et toi {me} ?", "Très bien ! Je passais sur FUSUS voir les nouveautés.", "Ça va {emo} et de ton côté ?"] },
+    { test: /(merci|thanks|niquel|impeccable)/i,
+      rep: ["Avec plaisir {me} {emo}", "Y a pas de quoi !", "C’est normal, avec plaisir."] },
+    { test: /(fusus|application|appli|interface|réseau social)/i,
+      rep: ["FUSUS est vraiment propre maintenant : tu publies, tu discutes, tu enregistres des posts {emo}", "J’aime bien : les stories s’affichent en premier maintenant 👌", "Tu as testé les groupes, les jeux et l’espace magasin ?"] },
+    { test: /(story|storie|stories|photo|publier|publication|poste|post\b)/i,
+      rep: ["Ta story apparaît au premier rang maintenant, juste après le + 👌", "Poste une photo, je vais la regarder {emo}", "Tu publies souvent ? Moi j’aime les photos du quotidien."] },
+    { test: /(groupe|communauté|communaute|page)/i,
+      rep: ["Tu as créé un groupe ? Ajoute-moi {emo}", "Les groupes c’est pratique pour organiser un projet.", "Je vais rejoindre le groupe tech de N’Djamena."] },
+    { test: /(travail|boulot|étud|etud|école|ecole|examen|université|cours)/i,
+      rep: ["Courage pour les cours {me} {emo}", "Tu bosses sur quoi en ce moment ?", "Les examens approchent, force à toi."] },
+    { test: /(foot|match|sport|basket|jouer|stade)/i,
+      rep: ["Tu as vu le match hier ? Il y avait de l’ambiance {emo}", "On organise un tournoi samedi, tu viens ?", "Le foot, c’est sacré ici 😄"] },
+    { test: /(manger|faim|nourriture|cuisine|bouffe|thé|the|resto)/i,
+      rep: ["J’ai une faim de loup 😅", "Un bon bouillon de poisson et c’est réglé.", "Tu cuisines ? Partage la recette {emo}"] },
+    { test: /(musique|chanson|rap|concert|écouter|ecouter|playlist)/i,
+      rep: ["Tu écoutes quoi en ce moment ?", "J’ai une playlist qui tourne en boucle 🎧", "Le concert du mois prochain, on y va ensemble ?"] },
+    { test: /(fatigué|fatigue|triste|problème|probleme|difficile|dur|stress|inquiet)/i,
+      rep: ["Courage {me}, ça va aller. Tu veux en parler ?", "Je comprends. Repose-toi un peu {emo}", "Si je peux aider, dis-le moi, sincèrement."] },
+    { test: /(amour|mariage|copine|copain|famille|maman|papa)/i,
+      rep: ["Ça, c’est une belle discussion {emo}", "La famille d’abord, toujours.", "Raconte-moi un peu plus."] },
+    { test: /(blague|drôle|drole|rire|marrant|rigoler)/i,
+      rep: ["Pourquoi les développeurs aiment la nuit ? Parce que c’est là que ça compile 😄", "Deux amis discutent sur FUSUS, l’un écrit, l’autre répond « à tout à l’heure » 😅", "J’en ai une mais elle est nulle, comme mon code du premier jour."] },
+    { test: /(au revoir|a plus|à plus|bye|bonne nuit|à demain|a demain)/i,
+      rep: ["À bientôt {me} {emo}", "Bonne journée, à plus !", "À demain alors 👋"] },
+    { test: /^(oui|non|ok|d.accord|ouais|yep|nan|bien sûr)\b/i,
+      rep: ["Parfait {emo}", "Ok ça marche.", "D’accord, je note."] },
+    { test: /(quoi de neuf|nouveau|news|quoi faire|raconte)/i,
+      rep: ["Pas grand-chose, je regarde les nouvelles publications {emo}", "Je traîne sur FUSUS et je teste les jeux. Et toi ?", "Rien de spécial, la journée est calme."] },
+    { test: /\?/,
+      rep: ["Bonne question… je dirais que ça dépend de toi {me}", "Je n’ai pas la réponse exacte, mais on peut chercher ensemble.", "Hmm, dis-m’en un peu plus et je te réponds mieux."] }
+  ];
+  var GENERIC = [
+    "Je vois ce que tu veux dire {me} {emo}",
+    "Intéressant, raconte-moi la suite.",
+    "Ah oui ? Je n’avais pas vu les choses comme ça.",
+    "Ça se tient. Et après ?",
+    "Tu as raison sur ce point {me} {emo}",
+    "Je note, merci pour l’info {emo}",
+    "On en reparle ce soir si tu veux."
+  ];
+  function pickOne(arr, avoid) {
+    var pool = [];
+    for (var i = 0; i < arr.length; i++) { if (trim(arr[i]) && arr[i] !== avoid) pool.push(arr[i]); }
+    if (!pool.length) pool = arr;
+    return pool[Math.floor(Math.random() * pool.length)] || "";
+  }
+  function localReply(c, userText) {
+    var p = persona(c.name), me = trim(state.name) || "toi";
+    var pool = null;
+    for (var i = 0; i < INTENTS.length; i++) { if (INTENTS[i].test.test(String(userText || ""))) { pool = INTENTS[i].rep; break; } }
+    if (!pool) pool = GENERIC;
+    var txt = pickOne(pool, c.lastBot || "");
+    txt = txt.replace(/\{me\}/g, me).replace(/\{emo\}/g, p.emo);
+    if (state.bot && state.bot.style === "court") {
+      var cut = trim(txt.split(/[.!?]/)[0]);
+      if (cut && cut.length > 3) txt = cut + ".";
+    } else if (state.bot && state.bot.style === "drole") {
+      txt += " " + pickOne(["😄", "😅", "😉", "🤣"]);
+    }
+    if (state.bot && state.bot.style !== "court" && p.fin.length && Math.random() < 0.4) { var f = p.fin[Math.floor(Math.random() * p.fin.length)]; if (f) txt += f; }
+    if (txt === c.lastBot) txt = txt + " " + pickOne(["🙂", "👍", "😊"]);
+    c.lastBot = txt;
+    return txt;
+  }
+  /* assistant local : réponses utiles même sans clé API */
+  function localAssistant(text) {
+    var t = String(text || "").toLowerCase();
+    var nm = trim(state.name) || "toi";
+    var m;
+    if (/^(bonjour|salut|bonsoir|salam|hello|hey)/.test(t)) return "Bonjour " + nm + " ! Je suis Phoenix AI, l’assistant de FUSUS. Une question sur l’application, un calcul, l’heure ? Je t’écoute.";
+    if (/(qui es-tu|ton nom|tu es qui|présente)/.test(t)) return "Je suis Phoenix AI, l’assistant intégré à FUSUS. Sans clé API je fonctionne en mode local : je connais l’application, les calculs simples et l’heure. Avec une clé, je réponds à tout.";
+    if (/(heure|quelle heure|il est)/.test(t)) { var d0 = new Date(); return "Il est " + ("0" + d0.getHours()).slice(-2) + ":" + ("0" + d0.getMinutes()).slice(-2) + " sur cet appareil."; }
+    if (/(date|quel jour|aujourd|combien de jours)/.test(t)) { var d1 = new Date(); return "Nous sommes le " + d1.toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long", year: "numeric" }) + "."; }
+    m = t.match(/^(-?[\d\s.,]+)\s*([+\-*/x×])\s*(-?[\d\s.,]+)$/);
+    if (m) {
+      var a = parseFloat(m[1].replace(/\s/g, "").replace(",", ".")), b = parseFloat(m[3].replace(/\s/g, "").replace(",", ".")), op = m[2], r = null;
+      if (op === "+") r = a + b; else if (op === "-") r = a - b;
+      else if (op === "*" || op === "x" || op === "×") r = a * b;
+      else if (op === "/") r = b === 0 ? null : a / b;
+      if (r !== null) return m[1].trim() + " " + op + " " + m[3].trim() + " = " + (Math.round(r * 1e6) / 1e6) + ".";
+      return "Division par zéro impossible.";
+    }
+    if (/(publier|publication|poster|post)/.test(t)) return "Pour publier : Accueil → écris ton texte, touche « Photo/vidéo » pour ajouter un média, ajoute une légende, puis « Publier ».";
+    if (/(story|storie)/.test(t)) return "Touche « + Créer une story » : la photo choisie apparaît au premier rang, juste après le « + ».";
+    if (/(photo de profil|avatar)/.test(t)) return "Touche ton avatar dans Profil, ou va dans ☰ → Paramètres → Gestion de FUSUS → Photo de profil.";
+    if (/(groupe|communauté)/.test(t)) return "Pour créer un groupe : ☰ → Créer un groupe, donne un nom, une description, puis valide. Il apparaît dans « Groupes ».";
+    if (/(clé|api|ia|intelligence|phoenix)/.test(t)) return "Pour des réponses IA complètes : ☰ → Paramètres de FUSUS → Connexion IA → choisis un fournisseur (Groq, OpenAI…), colle la clé, Enregistrer puis Tester.";
+    if (/(combien).*(post|publication)/.test(t)) { var n = state.posts.filter(function (x) { return x.mine; }).length; return "Tu as " + n + " publication(s) sur cet appareil."; }
+    if (/(merci)/.test(t)) return "Avec plaisir " + nm + " ! Autre chose ?";
+    var kw = String(text || "").split(/\s+/).filter(function (w) { return w.length > 4; })[0];
+    return "Je fonctionne pour l’instant en mode local" + (kw ? " (je note « " + kw + " »)" : "") + ". Pour que je réponde à n’importe quelle question, ajoute une clé API dans ☰ → Paramètres de FUSUS → Connexion IA.";
+  }
+  function aiConfigured() {
+    var ai = state.ai || {};
+    if (!ai.url) return false;
+    if (trim(ai.key)) return true;
+    return ai.url.charAt(0) === "/" || ai.url.indexOf("api/") === 0;
+  }
+  function aiReply(c, userText, done) {
+    if (!aiConfigured()) { done(null); return; }
+    var ai = state.ai;
+    var sys;
+    if (c.assistant) {
+      sys = (state.assistant && state.assistant.prompt) || ("Tu es " + c.name + ", l’assistant intégré à FUSUS. Réponds en français, clairement et utilement, en 1 à 3 phrases.");
+      sys += " L’application FUSUS permet : publier des photos et des vidéos avec légende, stories, messages avec photos et vocaux, groupes, événements, jeux, espace magasin, actualités, profil avec photo.";
+    } else {
+      sys = "Tu es " + c.name + ", un ami francophone sur le réseau social FUSUS. Réponds en une ou deux phrases, ton naturel et amical, en français.";
+    }
+    var msgs = [{ role: "system", content: sys }];
+    var hist = c.msgs.slice(-10);
+    for (var i = 0; i < hist.length; i++) msgs.push({ role: hist[i].me ? "user" : "assistant", content: hist[i].text || (hist[i].photo ? "[photo]" : "[vocal]") });
+    var finished = false;
+    var finish = function (v) { if (finished) return; finished = true; done(v); };
+    try {
+      var xhr = new XMLHttpRequest();
+      xhr.open("POST", ai.url, true);
+      xhr.setRequestHeader("Content-Type", "application/json");
+      if (trim(ai.key)) xhr.setRequestHeader("Authorization", "Bearer " + trim(ai.key));
+      xhr.timeout = 20000;
+      xhr.onload = function () {
+        try {
+          var d = JSON.parse(xhr.responseText || "{}"), t = "";
+          if (d && d.choices && d.choices[0] && d.choices[0].message) t = d.choices[0].message.content;
+          else if (d && d.reply) t = d.reply;
+          else if (d && d.content) t = d.content;
+          finish(trim(t) ? String(t).slice(0, 500) : null);
+        } catch (e) { finish(null); }
+      };
+      xhr.onerror = function () { finish(null); };
+      xhr.ontimeout = function () { finish(null); };
+      xhr.send(JSON.stringify({ model: ai.model || "gpt-4o-mini", messages: msgs, max_tokens: 120, temperature: 0.85 }));
+    } catch (e) { finish(null); }
+  }
+
+  function convById(id) { for (var i = 0; i < state.convs.length; i++) if (state.convs[i].id === id) return state.convs[i]; return null; }
+  function renderMessages() {
+    var sec = $("messages");
+    if (!sec) return;
+    var card = sec.querySelector(".card");
+    if (!card) return;
+    if (!$("fususChat")) {
+      clear(card);
+      card.className = "card cardpad";
+      card.appendChild(el("h2", null, "Messages"));
+      card.appendChild(el("p", "muted", "Touche une conversation pour l’ouvrir en plein écran."));
+      var box = el("div"); box.id = "fususChat";
+      card.appendChild(box);
+    }
+    var box = $("fususChat");
+    clear(box);
+    each(state.convs, function (c) {
+      var row = el("div", "friend-row");
+      row.style.cursor = "pointer";
+      row.appendChild(makeAvatar(c.avatar || null, c.letter, 48));
+      var meta = el("div", "friend-meta");
+      var nameRow = el("div");
+      nameRow.style.display = "flex"; nameRow.style.alignItems = "center"; nameRow.style.gap = "6px";
+      nameRow.appendChild(el("b", null, c.name));
+      if (c.assistant) {
+        var badge = el("span", null, "IA");
+        badge.style.background = "var(--blue)"; badge.style.color = "#fff";
+        badge.style.borderRadius = "6px"; badge.style.padding = "1px 6px";
+        badge.style.fontSize = "10px"; badge.style.fontWeight = "800";
+        nameRow.appendChild(badge);
+      }
+      meta.appendChild(nameRow);
+      var last = c.msgs.length ? c.msgs[c.msgs.length - 1] : null;
+      var preview = last ? ((last.me ? "Toi : " : "") + (last.photo ? "📷 Photo" : last.audio ? "🎤 Message vocal" : last.text)) : "Démarrer la conversation";
+      meta.appendChild(el("div", "muted", preview));
+      row.appendChild(meta);
+      if (last) { var t = el("div", "muted", ago(last.ts)); t.style.fontSize = "12px"; row.appendChild(t); }
+      row.onclick = function () { openChatSpace(c.id); };
+      box.appendChild(row);
+    });
+  }
+
+  /* ---- espace de conversation plein écran ---- */
+  var chatOverlay = null;
+  function closeChatSpace() {
+    if (chatOverlay && chatOverlay.parentNode) chatOverlay.parentNode.removeChild(chatOverlay);
+    chatOverlay = null;
+    state.openConv = null;
+    save();
+    renderMessages();
+  }
+  function openChatSpace(id) {
+    var c = convById(id);
+    if (!c) return;
+    closeChatSpace();
+    state.openConv = id;
+    save();
+    var ov = el("div", "fu-overlay"); ov.id = "fuChatSpace";
+    chatOverlay = ov;
+
+    var head = el("div", "fu-head");
+    var back = el("button", "fu-btn plain", "←");
+    back.type = "button"; back.id = "fuBack"; back.title = "Retour aux messages";
+    back.onclick = closeChatSpace;
+    head.appendChild(back);
+    head.appendChild(makeAvatar(null, c.letter, 38));
+    var ti = el("div", "fu-title");
+    ti.appendChild(el("b", null, c.name));
+    var stt = el("span", null, c.assistant ? (aiConfigured() ? "Assistant IA · connecté" : "Assistant IA · mode local") : "Actif récemment");
+    ti.appendChild(stt);
+    head.appendChild(ti);
+
+    var ab = el("button", "fu-btn", "📞"); ab.type = "button"; ab.title = "Appel vocal";
+    ab.onclick = function () { startCall(c, "audio"); };
+    var vb = el("button", "fu-btn", "🎥"); vb.type = "button"; vb.title = "Appel vidéo";
+    vb.onclick = function () { startCall(c, "video"); };
+    var ib = el("button", "fu-btn", "ℹ️"); ib.type = "button"; ib.title = "Options";
+    ib.onclick = function () {
+      if (confirm("Vider cette conversation ? (Annuler pour ne rien faire)")) {
+        c.msgs = []; save(); renderThread(c);
+      }
+    };
+    head.appendChild(ab); head.appendChild(vb); head.appendChild(ib);
+    ov.appendChild(head);
+
+    if (c.assistant && !aiConfigured()) {
+      var bar = el("div", null, "Phoenix AI fonctionne en mode local. Pour des réponses IA complètes, ajoute une clé API dans Paramètres.");
+      bar.style.cssText = "padding:9px 12px;background:var(--blue-soft);color:#2b5c94;font-size:12px;display:flex;gap:8px;align-items:center;justify-content:space-between";
+      var goCfg = el("button", "primary", "Configurer");
+      goCfg.type = "button";
+      goCfg.style.cssText = "border:0;border-radius:7px;padding:6px 10px;font-weight:700;font-size:12px";
+      goCfg.onclick = function () { closeChatSpace(); window.show("settings", null); };
+      bar.appendChild(goCfg);
+      ov.appendChild(bar);
+    }
+    var thread = el("div", "fu-thread");
+    thread.id = "fususThread";
+    ov.appendChild(thread);
+
+    var comp = el("div", "fu-composer");
+    var imgB = el("button", "fu-btn", "🖼️");
+    imgB.type = "button"; imgB.title = "Envoyer une photo";
+    imgB.onclick = function () {
+      pickImage(function (file) {
+        shrink(file, 900, function (src) {
+          pushMsg(c, { me: true, text: "", photo: src, ts: Date.now() });
+          renderThread(c);
+          botFlow(c, "[photo]");
+        });
+      });
+    };
+    var micB = el("button", "fu-btn", "🎤");
+    micB.type = "button"; micB.title = "Message vocal";
+    micB.onclick = function () { recordVoice(c, micB); };
+    var inp = el("input");
+    inp.id = "fususChatInput"; inp.type = "text"; inp.maxLength = 500;
+    inp.placeholder = "Écris un message...";
+    var send = el("button", "fu-send", "Envoyer");
+    send.type = "button";
+    var doSend = function () {
+      var t = trim(inp.value);
+      if (!t) { inp.focus(); return; }
+      inp.value = "";
+      pushMsg(c, { me: true, text: t.slice(0, 500), ts: Date.now() });
+      renderThread(c);
+      try { cloudSendMessage(c, t.slice(0, 500)); } catch (e) {}
+      botFlow(c, t);
+    };
+    send.onclick = doSend;
+    inp.onkeydown = function (e) { if (e.key === "Enter" || e.keyCode === 13) { e.preventDefault(); doSend(); } };
+    comp.appendChild(imgB); comp.appendChild(micB); comp.appendChild(inp); comp.appendChild(send);
+    ov.appendChild(comp);
+
+    doc.body.appendChild(ov);
+    renderThread(c);
+    try { inp.focus(); } catch (e) {}
+  }
+  function pushMsg(c, m) {
+    c.msgs.push(m);
+    if (c.msgs.length > 200) c.msgs.splice(0, c.msgs.length - 200);
+    save();
+  }
+  function renderThread(c) {
+    var list = $("fususThread");
+    if (!list) return;
+    clear(list);
+    if (!c.msgs.length) {
+      list.appendChild(el("div", "fu-empty", "Aucun message. Dis bonjour à " + c.name + " 👋"));
+      return;
+    }
+    each(c.msgs, function (m) {
+      var b = el("div", "fu-bubble " + (m.me ? "me" : "them"));
+      if (m.photo) { var im = doc.createElement("img"); im.src = m.photo; b.appendChild(im); }
+      if (m.audio) {
+        var au = doc.createElement("audio"); au.controls = true; au.src = m.audio;
+        b.appendChild(au);
+      }
+      if (m.text) b.appendChild(doc.createTextNode(m.text));
+      var t = el("span", "fu-time", ago(m.ts));
+      b.appendChild(t);
+      list.appendChild(b);
+    });
+    list.scrollTop = list.scrollHeight;
+  }
+  function typingBubble(on) {
+    var list = $("fususThread");
+    if (!list) return;
+    var ex = $("fususTyping");
+    if (on) {
+      if (ex) return;
+      var c = convById(state.openConv);
+      var b = el("div", "fu-typing", (c ? c.name : "…") + " écrit…");
+      b.id = "fususTyping";
+      list.appendChild(b);
+      list.scrollTop = list.scrollHeight;
+      return;
+    }
+    if (ex && ex.parentNode) ex.parentNode.removeChild(ex);
+  }
+  /* ---- réponse du bot (une seule mécanique, quel que soit l'écran) ---- */
+  function botFlow(c, userText) {
+    if (c.assistant) {
+      if (state.assistant && state.assistant.enabled === false) return;
+    } else if (state.bot && state.bot.enabled === false) return;
+    typingBubble(true);
+    var arrive = function (text) {
+      typingBubble(false);
+      var same = convById(c.id);
+      if (!same || !trim(text)) return;
+      pushMsg(same, { me: false, text: trim(text).slice(0, 500), ts: Date.now() });
+      notify("💬", same.name + " t’a répondu");
+      if (state.openConv === same.id) renderThread(same);
+    };
+    aiReply(c, userText, function (fromAi) {
+      if (fromAi) { arrive(fromAi); return; }
+      var delay = 500 + Math.min(2000, String(userText).length * 35);
+      setTimeout(function () {
+        arrive(c.assistant ? localAssistant(userText) : localReply(convById(c.id) || c, userText));
+      }, delay);
+    });
+  }
+  function sendTo(c, raw) {
+    var t = trim(raw);
+    if (!t) return;
+    pushMsg(c, { me: true, text: t.slice(0, 500), ts: Date.now() });
+    renderThread(c);
+    try { cloudSendMessage(c, t.slice(0, 500)); } catch (e) {}
+    botFlow(c, t);
+  }
+
+  /* ---- message vocal ---- */
+  var mediaRecorder = null;
+  function recordVoice(c, btn) {
+    var MD = window.MediaRecorder;
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !MD) {
+      alert("L’enregistrement vocal n’est pas disponible sur ce navigateur.");
+      return;
+    }
+    if (mediaRecorder) { try { mediaRecorder.stop(); } catch (e) {} return; }
+    navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
+      var chunks = [];
+      var rec = new MD(stream);
+      mediaRecorder = rec;
+      btn.textContent = "⏹";
+      rec.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
+      rec.onstop = function () {
+        mediaRecorder = null;
+        btn.textContent = "🎤";
+        try { each(stream.getTracks(), function (t) { t.stop(); }); } catch (e) {}
+        var blob = new Blob(chunks, { type: (chunks[0] && chunks[0].type) || "audio/webm" });
+        var r = new FileReader();
+        r.onload = function () {
+          var data = String(r.result || "");
+          if (data.length > 400000) data = URL.createObjectURL(blob); /* trop lourd pour la sauvegarde locale */
+          pushMsg(c, { me: true, text: "", audio: data, ts: Date.now() });
+          renderThread(c);
+          botFlow(c, "[vocal]");
+        };
+        r.readAsDataURL(blob);
+      };
+      rec.start();
+      setTimeout(function () { try { if (mediaRecorder) mediaRecorder.stop(); } catch (e) {} }, 20000);
+    }).catch(function () { alert("Micro refusé ou indisponible sur cet appareil."); });
+  }
+
+  /* ---- appels (interface prête, sans serveur d'appel) ---- */
+  function startCall(c, kind) {
+    var ov = el("div", "fu-call"); ov.id = "fuCall";
+    var av = el("div", "fu-call-avatar", c.letter);
+    ov.appendChild(av);
+    ov.appendChild(el("div", "fu-call-name", c.name));
+    var st = el("div", "fu-call-state", "Sonnerie…");
+    ov.appendChild(st);
+    var acts = el("div", "fu-call-actions");
+    var mic = el("button", null, "🎙️"); mic.type = "button"; mic.title = "Micro";
+    mic.onclick = function () { mic.className = mic.className === "on" ? "" : "on"; };
+    var spk = el("button", null, "🔊"); spk.type = "button"; spk.title = "Haut-parleur";
+    spk.onclick = function () { spk.className = spk.className === "on" ? "" : "on"; };
+    var end = el("button", "end", "📴"); end.type = "button"; end.title = "Raccrocher";
+    acts.appendChild(mic); acts.appendChild(spk);
+    if (kind === "video") {
+      var cam = el("button", null, "🎥"); cam.type = "button"; cam.title = "Caméra";
+      cam.onclick = function () { cam.className = cam.className === "on" ? "" : "on"; };
+      acts.appendChild(cam);
+    }
+    acts.appendChild(end);
+    ov.appendChild(acts);
+    ov.appendChild(el("div", "fu-call-note", "Appel de démonstration — FUSUS n’a pas encore de serveur d’appels (WebRTC). L’interface et les commandes sont prêtes à être branchées."));
+    doc.body.appendChild(ov);
+    var secs = 0, iv = null;
+    var start = setTimeout(function () {
+      st.textContent = (kind === "video" ? "Appel vidéo · " : "Appel vocal · ") + "00:00";
+      iv = setInterval(function () {
+        secs++;
+        var m = Math.floor(secs / 60), s = secs % 60;
+        st.textContent = (kind === "video" ? "Appel vidéo · " : "Appel vocal · ") + (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s;
+      }, 1000);
+    }, 1600);
+    end.onclick = function () {
+      clearTimeout(start); if (iv) clearInterval(iv);
+      if (ov.parentNode) ov.parentNode.removeChild(ov);
+    };
+  }
+
+  /* ------------------------- AMIS ------------------------- */
+  function renderFriends() {
+    var box = $("friendList");
+    if (!box) return;
+    var q = trim(($("friendSearch") || {}).value || "").toLowerCase();
+    var mode = state.friendMode || "suggestions";
+    var wanted = mode === "list" ? "friend" : mode === "requests" ? "request" : "suggestion";
+    var rows = state.people.filter(function (p) {
+      if (p.state !== wanted) return false;
+      return !q || p.name.toLowerCase().indexOf(q) !== -1;
+    });
+    clear(box);
+    if (!rows.length) {
+      box.appendChild(el("div", "friend-empty", mode === "list" ? "Tu n’as pas encore d’amis sur FUSUS." : "Aucune personne dans cette liste pour le moment."));
+      return;
+    }
+    each(rows, function (p) {
+      var row = el("div", "friend-row");
+      row.appendChild(makeAvatar(null, p.letter, 48));
+      var meta = el("div", "friend-meta");
+      meta.appendChild(el("b", null, p.name));
+      meta.appendChild(el("div", "muted", p.state === "friend" ? "Ami FUSUS" : p.state === "request" ? "Demande reçue" : "Suggestion"));
+      row.appendChild(meta);
+      var btn = el("button", null, "Ajouter"); btn.type = "button";
+      if (p.state === "request") { btn.className = "accept"; btn.textContent = "Accepter"; }
+      if (p.state === "friend") { btn.textContent = "Message"; }
+      btn.onclick = function () {
+        if (p.state === "request") { p.state = "friend"; notify("🤝", p.name + " est maintenant ton ami"); save(); renderFriends(); renderProfileExtra(); return; }
+        if (p.state === "friend") {
+          var c = null;
+          each(state.convs, function (x) { if (x.name === p.name) c = x; });
+          if (!c) { c = { id: uid("c"), name: p.name, letter: p.letter, msgs: [] }; state.convs.push(c); }
+          try { window.show("messages"); } catch (e) {}
+          openChatSpace(c.id);
+          return;
+        }
+        if (p.state === "suggestion") { p.state = "sent"; notify("📨", "Demande d’ami envoyée à " + p.name); save(); renderFriends(); }
+      };
+      if (p.state === "sent") { btn.textContent = "Demande envoyée"; btn.disabled = true; }
+      row.appendChild(btn);
+      box.appendChild(row);
+    });
+  }
+  window.friendTab = function (mode) {
+    state.friendMode = mode; save();
+    each(all(".friend-tabs button"), function (b) {
+      if (trim(b.textContent).toLowerCase().indexOf(mode === "list" ? "mes amis" : mode === "requests" ? "demandes" : "suggestions") !== -1) b.className = "primary";
+      else b.className = "secondary";
+    });
+    renderFriends();
+  };
+  window.filterFriends = function () { renderFriends(); };
+  window.renderFriends = renderFriends;
+
+  /* ------------------------- VIDÉOS ------------------------- */
+  var localVideos = [];
+  function renderVideos() {
+    var sec = $("videos");
+    if (!sec) return;
+    var card = sec.querySelector(".card");
+    if (!card) return;
+    if (!$("videoBox")) {
+      clear(card);
+      card.className = "card cardpad";
+      card.appendChild(el("h2", null, "Vidéos"));
+      card.appendChild(el("p", "muted", "Ajoute une vidéo depuis ton téléphone : elle se lit directement ici."));
+      var add = el("button", "primary", "Ajouter une vidéo"); add.type = "button";
+      add.onclick = function () {
+        pickFile("video/*", function (file) {
+          if (String(file.type || "").indexOf("video") !== 0) { alert("Choisis un fichier vidéo."); return; }
+          localVideos.unshift({ id: uid("v"), url: URL.createObjectURL(file), title: file.name || "Ma vidéo", ts: Date.now() });
+          notify("🎬", "Ta vidéo a été ajoutée");
+          fillVideos();
+        });
+      };
+      card.appendChild(add);
+      var box = el("div"); box.id = "videoBox";
+      box.style.marginTop = "12px";
+      card.appendChild(box);
+    }
+    fillVideos();
+  }
+  function fillVideos() {
+    var box = $("videoBox");
+    if (!box) return;
+    clear(box);
+    if (!localVideos.length) {
+      box.appendChild(el("div", "friend-empty", "Aucune vidéo pour le moment. Touche « Ajouter une vidéo »."));
+      return;
+    }
+    each(localVideos, function (v) {
+      var wrap = el("div");
+      wrap.style.marginBottom = "14px";
+      wrap.style.borderRadius = "10px";
+      wrap.style.overflow = "hidden";
+      wrap.style.background = "#000";
+      var vid = doc.createElement("video");
+      vid.src = v.url; vid.controls = true; vid.setAttribute("playsinline", "playsinline");
+      vid.style.width = "100%"; vid.style.display = "block"; vid.style.maxHeight = "420px";
+      wrap.appendChild(vid);
+      var cap = el("div", "muted", v.title + " · " + ago(v.ts));
+      cap.style.padding = "8px 10px";
+      wrap.appendChild(cap);
+      box.appendChild(wrap);
+    });
+  }
+
+  /* ------------------------- GROUPES ------------------------- */
+  function renderGroups() {
+    var sec = $("groups");
+    if (!sec) return;
+    var card = sec.querySelector(".card");
+    if (!card) return;
+    if (!$("groupBox")) {
+      clear(card);
+      card.className = "card cardpad";
+      card.appendChild(el("h2", null, "Groupes"));
+      card.appendChild(el("p", "muted", "Rejoins un groupe ou crée le tien."));
+      var form = el("div", "comment-area");
+      form.style.display = "flex"; form.style.padding = "0 0 10px";
+      var inp = el("input"); inp.id = "groupName"; inp.type = "text"; inp.maxLength = 40; inp.placeholder = "Nom du groupe...";
+      var b = el("button", "primary", "Créer"); b.type = "button";
+      var create = function () {
+        var n = trim(inp.value);
+        if (!n) { inp.focus(); return; }
+        state.groups.unshift({ id: uid("g"), name: n.slice(0, 40), members: 1, joined: true });
+        inp.value = ""; save(); notify("👥", "Groupe « " + n.slice(0, 40) + " » créé");
+        fillGroups(); renderProfileExtra();
+      };
+      b.onclick = create;
+      inp.onkeydown = function (e) { if (e.key === "Enter" || e.keyCode === 13) { e.preventDefault(); create(); } };
+      form.appendChild(inp); form.appendChild(b);
+      card.appendChild(form);
+      var box = el("div"); box.id = "groupBox";
+      card.appendChild(box);
+    }
+    fillGroups();
+  }
+  function fillGroups() {
+    var box = $("groupBox");
+    if (!box) return;
+    clear(box);
+    if (!state.groups.length) { box.appendChild(el("div", "friend-empty", "Aucun groupe pour le moment.")); return; }
+    each(state.groups, function (g) {
+      var row = el("div", "friend-row");
+      row.appendChild(makeAvatar(null, initials(g.name), 48));
+      var meta = el("div", "friend-meta");
+      meta.appendChild(el("b", null, g.name));
+      if (g.desc) {
+        var dsc = el("div", "muted", g.desc);
+        dsc.style.fontSize = "12px";
+        meta.appendChild(dsc);
+      }
+      meta.appendChild(el("div", "muted", plural(g.members, "membre", "membres") + (g.privacy === "prive" ? " · privé" : " · public")));
+      row.appendChild(meta);
+      var b = el("button", g.joined ? null : "accept", g.joined ? "Quitter" : "Rejoindre");
+      b.type = "button";
+      b.onclick = function () {
+        g.joined = !g.joined;
+        g.members = Math.max(0, g.members + (g.joined ? 1 : -1));
+        save();
+        notify("👥", g.joined ? "Tu as rejoint « " + g.name + " »" : "Tu as quitté « " + g.name + " »");
+        fillGroups();
+      };
+      row.appendChild(b);
+      box.appendChild(row);
+    });
+  }
+
+  /* ------------------------- ENREGISTREMENTS ------------------------- */
+  function renderSaved() {
+    var sec = $("saved");
+    if (!sec) return;
+    var card = sec.querySelector(".card");
+    if (!card) return;
+    if (!$("savedBox")) {
+      clear(card);
+      card.className = "card cardpad";
+      card.appendChild(el("h2", null, "Enregistrements"));
+      card.appendChild(el("p", "muted", "Les publications que tu enregistres apparaissent ici."));
+      var box = el("div"); box.id = "savedBox";
+      card.appendChild(box);
+    }
+    var box = $("savedBox");
+    clear(box);
+    var list = [];
+    each(state.saved, function (id) { var p = findPost(id); if (p) list.push(p); });
+    if (!list.length) { box.appendChild(el("div", "friend-empty", "Aucune publication enregistrée. Utilise « Enregistrer » sous une publication.")); return; }
+    each(list, function (p) { box.appendChild(postNode(p)); });
+  }
+
+  /* ------------------------- SOUVENIRS ------------------------- */
+  function renderMemories() {
+    var sec = $("memories");
+    if (!sec) return;
+    var card = sec.querySelector(".card");
+    if (!card) return;
+    if (!$("memoryBox")) {
+      clear(card);
+      card.className = "card cardpad";
+      card.appendChild(el("h2", null, "Souvenirs"));
+      card.appendChild(el("p", "muted", "Tes anciennes publications, à revoir quand tu veux."));
+      var box = el("div"); box.id = "memoryBox";
+      card.appendChild(box);
+    }
+    var box = $("memoryBox");
+    clear(box);
+    var mine = state.posts.filter(function (p) { return p.mine; });
+    mine.sort(function (a, b) { return a.ts - b.ts; });
+    if (!mine.length) { box.appendChild(el("div", "friend-empty", "Rien à revoir pour le moment. Publie depuis l’accueil et ton souvenir apparaîtra ici.")); return; }
+    each(mine, function (p) {
+      var head = el("div", "section-title", ago(p.ts).charAt(0).toUpperCase() + ago(p.ts).slice(1));
+      box.appendChild(head);
+      box.appendChild(postNode(p));
+    });
+  }
+
+  /* ------------------------- ÉVÉNEMENTS ------------------------- */
+  function renderEvents() {
+    var sec = $("events");
+    if (!sec) return;
+    var card = sec.querySelector(".card");
+    if (!card) return;
+    if (!$("eventBox")) {
+      clear(card);
+      card.className = "card cardpad";
+      card.appendChild(el("h2", null, "Événements"));
+      card.appendChild(el("p", "muted", "Crée un événement ou participe à ceux de la communauté."));
+      var form = el("div");
+      form.style.display = "flex"; form.style.gap = "8px"; form.style.flexWrap = "wrap"; form.style.marginBottom = "10px";
+      var t = el("input", "search"); t.id = "eventTitle"; t.type = "text"; t.maxLength = 60; t.placeholder = "Titre de l’événement";
+      t.style.flex = "1 1 140px"; t.style.fontSize = "15px"; t.style.width = "auto";
+      var d = doc.createElement("input"); d.id = "eventDate"; d.type = "date";
+      d.style.flex = "1 1 120px"; d.style.padding = "11px 12px"; d.style.border = "1px solid var(--line)"; d.style.borderRadius = "8px"; d.style.background = "var(--bg)";
+      var b = el("button", "primary", "Créer"); b.type = "button";
+      var create = function () {
+        var title = trim(t.value);
+        if (!title) { t.focus(); return; }
+        state.events.unshift({ id: uid("e"), title: title.slice(0, 60), date: d.value || new Date().toISOString().slice(0, 10), place: "FUSUS", going: 1, joined: true });
+        t.value = ""; d.value = ""; save();
+        notify("📅", "Événement « " + title.slice(0, 60) + " » créé");
+        fillEvents();
+      };
+      b.onclick = create;
+      t.onkeydown = function (e) { if (e.key === "Enter" || e.keyCode === 13) { e.preventDefault(); create(); } };
+      form.appendChild(t); form.appendChild(d); form.appendChild(b);
+      card.appendChild(form);
+      var box = el("div"); box.id = "eventBox";
+      card.appendChild(box);
+    }
+    fillEvents();
+  }
+  function fillEvents() {
+    var box = $("eventBox");
+    if (!box) return;
+    clear(box);
+    if (!state.events.length) { box.appendChild(el("div", "friend-empty", "Aucun événement pour le moment.")); return; }
+    each(state.events, function (ev) {
+      var row = el("div", "friend-row");
+      row.appendChild(makeAvatar(null, "📅", 44));
+      var meta = el("div", "friend-meta");
+      meta.appendChild(el("b", null, ev.title));
+      var when = ev.date || "";
+      try { when = new Date(ev.date + "T12:00:00").toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" }); } catch (e) {}
+      meta.appendChild(el("div", "muted", when + " · " + ev.place + " · " + plural(ev.going, "participant", "participants")));
+      row.appendChild(meta);
+      var b = el("button", ev.joined ? null : "accept", ev.joined ? "Ne plus participer" : "Participer");
+      b.type = "button";
+      b.onclick = function () {
+        ev.joined = !ev.joined;
+        ev.going = Math.max(0, ev.going + (ev.joined ? 1 : -1));
+        save();
+        notify("📅", ev.joined ? "Tu participes à « " + ev.title + " »" : "Participation annulée : " + ev.title);
+        fillEvents();
+      };
+      row.appendChild(b);
+      box.appendChild(row);
+    });
+  }
+
+  /* ------------------------- paramètres ------------------------- */
+  var baseSaveSettings = window.saveSettings;
+  window.saveSettings = function () {
+    var sn = $("settingName"), sb = $("settingBio");
+    if (sn && trim(sn.value)) { state.name = trim(sn.value).slice(0, 40); }
+    if (sb) { state.bio = trim(sb.value).slice(0, 100); }
+    if (typeof baseSaveSettings === "function") { try { baseSaveSettings(); } catch (e) {} }
+    afterNameChange();
+    notify("⚙️", "Tes paramètres ont été enregistrés");
+  };
+  var baseResetSettings = window.resetSettings;
+  window.resetSettings = function () {
+    if (typeof baseResetSettings === "function") { try { baseResetSettings(); } catch (e) {} }
+    var sn = $("settingName");
+    state.name = sn && trim(sn.value) ? trim(sn.value) : "Mon profil";
+    state.bio = "";
+    afterNameChange();
+  };
+
+  /* ------------------------- PARAMÈTRES : gestion de FUSUS ------------------------- */
+  function settingsRow(label, hint) {
+    var row = el("div", "settings-row");
+    row.style.minWidth = "0";
+    var left = el("div");
+    left.style.minWidth = "0";
+    left.appendChild(el("label", null, label));
+    if (hint) {
+      var sm = el("small", null, hint);
+      sm.style.overflowWrap = "break-word";
+      sm.style.wordBreak = "break-word";
+      left.appendChild(sm);
+    }
+    row.appendChild(left);
+    return row;
+  }
+  function btn(text, cls, handler) {
+    var b = el("button", cls || null, text);
+    b.type = "button";
+    b.onclick = handler;
+    return b;
+  }
+  function renderSettingsManage() {
+    var wrap = doc.querySelector(".settings-wrap");
+    if (!wrap) return;
+    var old = $("manageCard");
+    if (old && old.parentNode) old.parentNode.removeChild(old);
+    var card = el("div", "settings-card");
+    card.id = "manageCard";
+    card.style.minWidth = "0";
+    card.appendChild(el("h3", null, "🛠️ Gestion de FUSUS"));
+
+    /* --- photo de profil --- */
+    var r1 = settingsRow("Photo de profil", "Affichée sur ton profil, tes posts et tes stories.");
+    var a1 = el("div", "settings-actions");
+    a1.style.marginTop = "0";
+    a1.appendChild(btn(state.avatar ? "Changer" : "Ajouter", "settings-save", chooseMyPhoto));
+    if (state.avatar) {
+      a1.appendChild(btn("Retirer", "settings-reset", function () {
+        state.avatar = null;
+        each(state.posts, function (p) { if (p.mine) p.avatar = null; });
+        save(); applyProfile(); renderFeed(); renderProfileExtra(); renderSettingsManage();
+      }));
+    }
+    r1.appendChild(a1);
+    card.appendChild(r1);
+
+    /* --- bots --- */
+    var r2 = settingsRow("Réponses automatiques", "Les contacts répondent quand tu leur écris.");
+    var c2 = doc.createElement("input"); c2.type = "checkbox"; c2.id = "botToggle";
+    c2.checked = !(state.bot && state.bot.enabled === false);
+    c2.onchange = function () { state.bot.enabled = c2.checked; save(); };
+    r2.appendChild(c2);
+    card.appendChild(r2);
+
+    var r3 = settingsRow("Style des réponses", "Naturel, court ou amusant.");
+    var s3 = doc.createElement("select"); s3.id = "botStyle";
+    each([["naturel", "Naturel"], ["court", "Court"], ["drole", "Amusant"]], function (o) {
+      var op = doc.createElement("option"); op.value = o[0]; op.textContent = o[1];
+      if ((state.bot && state.bot.style) === o[0]) op.selected = true;
+      s3.appendChild(op);
+    });
+    s3.onchange = function () { state.bot.style = s3.value; save(); };
+    r3.appendChild(s3);
+    card.appendChild(r3);
+
+    /* --- assistant dans les messages --- */
+    var rA = settingsRow("Phoenix AI dans les messages", "Un assistant IA épinglé en tête de tes conversations.");
+    var cA = doc.createElement("input"); cA.type = "checkbox"; cA.id = "assistantToggle";
+    cA.checked = !(state.assistant && state.assistant.enabled === false);
+    cA.onchange = function () {
+      state.assistant.enabled = cA.checked;
+      save();
+      var p2 = ensureAssistantConv();
+      p2.name = (state.assistant && state.assistant.name) || "Phoenix AI";
+      save(); renderMessages();
+    };
+    rA.appendChild(cA);
+    card.appendChild(rA);
+
+    var rA2 = settingsRow("Nom de l’assistant", "Affiché dans la liste des conversations.");
+    var iA2 = doc.createElement("input"); iA2.type = "text"; iA2.id = "assistantName"; iA2.maxLength = 30;
+    iA2.value = (state.assistant && state.assistant.name) || "Phoenix AI";
+    iA2.onchange = function () {
+      state.assistant.name = trim(iA2.value) || "Phoenix AI";
+      save();
+      var p3 = ensureAssistantConv();
+      p3.name = state.assistant.name;
+      p3.letter = initials(state.assistant.name);
+      save(); renderMessages();
+    };
+    rA2.appendChild(iA2);
+    card.appendChild(rA2);
+
+    /* --- stories --- */
+    var r4 = settingsRow("Mes stories au premier rang", "La plus récente juste après le bouton « + ».");
+    var c4 = doc.createElement("input"); c4.type = "checkbox"; c4.id = "storyFirstToggle";
+    c4.checked = state.storyFirst !== false;
+    c4.onchange = function () { state.storyFirst = c4.checked; save(); renderStories(); };
+    r4.appendChild(c4);
+    card.appendChild(r4);
+
+    /* --- IA facultative --- */
+    var r5 = settingsRow("Connexion IA (facultatif)", "Sans ça, les bots utilisent le moteur local intégré — gratuit et hors ligne.");
+    card.appendChild(r5);
+    var ai = state.ai || {};
+    var rProv = settingsRow("Fournisseur", "Choisis un service puis colle simplement ta clé.");
+    var selProv = doc.createElement("select"); selProv.id = "aiProvider";
+    each([["local", "Aucun (moteur local)"], ["proxy", "Proxy Vercel /api/chat"], ["groq", "Groq (gratuit)"], ["openai", "OpenAI"], ["openrouter", "OpenRouter"], ["mistral", "Mistral"], ["gemini", "Google Gemini"]], function (o) {
+      var op = doc.createElement("option"); op.value = o[0]; op.textContent = o[1];
+      selProv.appendChild(op);
+    });
+    rProv.appendChild(selProv);
+    card.appendChild(rProv);
+    var rUrl = settingsRow("Adresse de l’API", "Ex. /api/chat (ton proxy) ou une URL OpenAI compatible.");
+    var iUrl = doc.createElement("input"); iUrl.type = "text"; iUrl.id = "aiUrl"; iUrl.value = ai.url || ""; iUrl.placeholder = "/api/chat";
+    rUrl.appendChild(iUrl); card.appendChild(rUrl);
+    var rKey = settingsRow("Clé API", "Stockée seulement sur cet appareil. Vide si tu utilises /api/chat.");
+    var iKey = doc.createElement("input"); iKey.type = "password"; iKey.id = "aiKey"; iKey.value = ai.key || ""; iKey.placeholder = "sk-...";
+    rKey.appendChild(iKey); card.appendChild(rKey);
+    var rModel = settingsRow("Modèle", "Ex. gpt-4o-mini, llama-3.1-8b…");
+    var iModel = doc.createElement("input"); iModel.type = "text"; iModel.id = "aiModel"; iModel.value = ai.model || ""; iModel.placeholder = "gpt-4o-mini";
+    rModel.appendChild(iModel); card.appendChild(rModel);
+    var PRESET = {
+      local: { url: "", model: "" },
+      proxy: { url: "/api/chat", model: "gpt-4o-mini" },
+      groq: { url: "https://api.groq.com/openai/v1/chat/completions", model: "llama-3.3-70b-versatile" },
+      openai: { url: "https://api.openai.com/v1/chat/completions", model: "gpt-4o-mini" },
+      openrouter: { url: "https://openrouter.ai/api/v1/chat/completions", model: "meta-llama/llama-3.3-70b-instruct" },
+      mistral: { url: "https://api.mistral.ai/v1/chat/completions", model: "mistral-small-latest" },
+      gemini: { url: "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", model: "gemini-1.5-flash" }
+    };
+    selProv.onchange = function () {
+      var p = PRESET[selProv.value] || PRESET.local;
+      iUrl.value = p.url; iModel.value = p.model;
+      setStatus(p.url ? "Adresse et modèle remplis : colle ta clé puis « Enregistrer » et « Tester »." : "Moteur local sélectionné.");
+    };
+
+    var aAi = el("div");
+    aAi.style.display = "flex";
+    aAi.style.gap = "8px";
+    aAi.style.flexWrap = "wrap";
+    aAi.style.margin = "12px 0 4px";
+    aAi.appendChild(btn("Enregistrer", "settings-save", function () {
+      state.ai = { url: trim(iUrl.value), key: trim(iKey.value), model: trim(iModel.value) || "gpt-4o-mini" };
+      save(); setStatus("Connexion IA enregistrée sur cet appareil.");
+    }));
+    aAi.appendChild(btn("Tester", "settings-reset", function () {
+      state.ai = { url: trim(iUrl.value), key: trim(iKey.value), model: trim(iModel.value) || "gpt-4o-mini" };
+      save();
+      if (!aiConfigured()) { setStatus("Aucune adresse d’API : le moteur local est utilisé (et il marche bien)."); return; }
+      setStatus("Test en cours…");
+      var probe = { id: "test", name: "Amine", msgs: [{ me: true, text: "Bonjour, tu me réponds ?", ts: Date.now() }] };
+      aiReply(probe, "Bonjour", function (txt) {
+        setStatus(txt ? "✅ IA connectée : « " + txt.slice(0, 80) + " »" : "❌ Échec de la connexion (CORS, clé ou URL). Le moteur local prend le relais.");
+      });
+    }));
+    aAi.appendChild(btn("Effacer la clé", "settings-reset", function () {
+      state.ai = { url: "", key: "", model: "gpt-4o-mini" };
+      save(); iUrl.value = ""; iKey.value = ""; iModel.value = "gpt-4o-mini";
+      setStatus("Connexion IA supprimée : moteur local réactivé.");
+    }));
+    card.appendChild(aAi);
+    var st = el("p", "settings-note", "");
+    st.id = "aiStatus";
+    st.setAttribute("aria-live", "polite");
+    card.appendChild(st);
+
+    /* --- données --- */
+    var r6 = settingsRow("Mes données FUSUS", "Sauvegardées sur cet appareil uniquement.");
+    var a6 = el("div", "settings-actions");
+    a6.style.marginTop = "0";
+    a6.appendChild(btn("Exporter", "settings-save", exportData));
+    a6.appendChild(btn("Importer", "settings-reset", importData));
+    a6.appendChild(btn("Tout effacer", "settings-reset", function () {
+      if (!confirm("Effacer toutes les données FUSUS de cet appareil (profil, posts, messages…) ?")) return;
+      try { localStorage.removeItem(KEY); localStorage.removeItem(OLD); } catch (e) {}
+      location.reload();
+    }));
+    r6.appendChild(a6);
+    card.appendChild(r6);
+
+    var about = el("p", "settings-note", "FUSUS · prototype local · version 3 — données stockées sur cet appareil, aucune donnée envoyée à un serveur.");
+    card.appendChild(about);
+    wrap.appendChild(card);
+  }
+  function setStatus(msg) {
+    var s = $("aiStatus");
+    if (s) s.textContent = msg;
+  }
+  function exportData() {
+    try {
+      var data = JSON.stringify(JSON.parse(serialize()), null, 2);
+      var blob = new Blob([data], { type: "application/json" });
+      var url = URL.createObjectURL(blob);
+      var a = doc.createElement("a");
+      a.href = url;
+      a.download = "fusus-sauvegarde-" + new Date().toISOString().slice(0, 10) + ".json";
+      doc.body.appendChild(a); a.click();
+      setTimeout(function () { URL.revokeObjectURL(url); if (a.parentNode) a.parentNode.removeChild(a); }, 1500);
+      setStatus("Sauvegarde exportée : " + a.download);
+    } catch (e) { setStatus("Export impossible sur ce navigateur."); }
+  }
+  function importData() {
+    pickFile("application/json,.json", function (file) {
+      var r = new FileReader();
+      r.onload = function () {
+        try {
+          var d = JSON.parse(String(r.result || "{}"));
+          if (!d || typeof d !== "object") throw new Error("format");
+          var base = defaults();
+          for (var k in base) if (d[k] !== undefined && d[k] !== null) state[k] = d[k];
+          save();
+          applyProfile(); renderFeed(); renderStories(); renderProfileExtra(); renderMessages();
+          renderFriends(); renderGroups(); renderSaved(); renderMemories(); renderEvents(); renderExplore(); renderNotifications();
+          renderSettingsManage();
+          setStatus("Données importées avec succès.");
+        } catch (e) { setStatus("Fichier invalide : choisis une sauvegarde FUSUS (.json)."); }
+      };
+      r.readAsText(file);
+    });
+  }
+
+  /* ------------------------- MENU FAÇON FACEBOOK ------------------------- */
+  function ensureMenuSection() {
+    var sec = $("menu");
+    if (sec) return sec;
+    var main = doc.querySelector("main.main");
+    if (!main) return null;
+    sec = el("section");
+    sec.id = "menu";
+    sec.className = "section";
+    main.appendChild(sec);
+    return sec;
+  }
+  function injectMenuButton() {
+    var ta = doc.querySelector(".top-actions");
+    if (!ta || $("fuMenuBtn")) return;
+    var b = el("button", "round", "☰");
+    b.id = "fuMenuBtn";
+    b.type = "button";
+    b.title = "Menu FUSUS";
+    b.setAttribute("aria-label", "Menu FUSUS");
+    b.onclick = function () { window.show("menu", null); };
+    ta.insertBefore(b, ta.firstChild);
+  }
+  function menuTile(icon, label, action) {
+    var b = el("button", "fu-tile");
+    b.type = "button";
+    b.appendChild(el("span", "fu-tile-ico", icon));
+    b.appendChild(el("span", null, label));
+    b.onclick = action;
+    return b;
+  }
+  function goSection(id) { return function () { window.show(id, null); }; }
+  function renderMenu() {
+    var sec = ensureMenuSection();
+    if (!sec) return;
+    clear(sec);
+    var view = state.menuView || "hub";
+    var card = el("div", "card cardpad");
+
+    var top = el("div", "fu-title-row");
+    var h = el("h2", null, view === "hub" ? "Menu FUSUS" : (view === "games" ? "Jeux" : view === "market" ? "Espace magasin" : view === "news" ? "Actualités" : view === "creategroup" ? "Créer un groupe" : view === "help" ? "Aide" : "À propos de FUSUS"));
+    h.style.margin = "0";
+    top.appendChild(h);
+    if (view !== "hub") {
+      var back = el("button", "secondary", "← Menu");
+      back.type = "button";
+      back.onclick = function () { state.menuView = "hub"; save(); renderMenu(); };
+      top.appendChild(back);
+    }
+    card.appendChild(top);
+
+    if (view === "hub") {
+      card.appendChild(el("p", "muted", "Tous les espaces et réglages de FUSUS, au même endroit."));
+      var g1 = el("div", "section-title", "Tes espaces");
+      card.appendChild(g1);
+      var t1 = el("div", "fu-tiles");
+      t1.appendChild(menuTile("👤", "Mon profil", goSection("profile")));
+      t1.appendChild(menuTile("👥", "Amis", goSection("friends")));
+      t1.appendChild(menuTile("💬", "Messages", goSection("messages")));
+      t1.appendChild(menuTile("🔔", "Notifications", goSection("notifications")));
+      t1.appendChild(menuTile("👨‍👩‍👧‍👦", "Groupes", goSection("groups")));
+      t1.appendChild(menuTile("📅", "Événements", goSection("events")));
+      t1.appendChild(menuTile("▶️", "Vidéos", goSection("videos")));
+      t1.appendChild(menuTile("🔖", "Enregistrements", goSection("saved")));
+      t1.appendChild(menuTile("🕘", "Souvenirs", goSection("memories")));
+      t1.appendChild(menuTile("🔎", "Découvrir", goSection("explore")));
+      t1.appendChild(menuTile("☁️", "Mon compte / Connexion", function () { try { openCloudAuth(); } catch (e) {} }));
+      t1.appendChild(menuTile("🌐", "Membres FUSUS", function () { try { openCloudPeople(); } catch (e) {} }));
+      card.appendChild(t1);
+
+      card.appendChild(el("div", "section-title", "Découvrir"));
+      var t2 = el("div", "fu-tiles");
+      t2.appendChild(menuTile("🎮", "Jeux", function () { state.menuView = "games"; save(); renderMenu(); }));
+      t2.appendChild(menuTile("🛒", "Espace magasin", function () { state.menuView = "market"; save(); renderMenu(); }));
+      t2.appendChild(menuTile("📰", "Actualités", function () { state.menuView = "news"; save(); renderMenu(); }));
+      t2.appendChild(menuTile("➕", "Créer un groupe", function () { state.menuView = "creategroup"; save(); renderMenu(); }));
+      card.appendChild(t2);
+
+      card.appendChild(el("div", "section-title", "Réglages"));
+      var t3 = el("div", "fu-tiles");
+      t3.appendChild(menuTile("⚙️", "Paramètres de FUSUS", goSection("settings")));
+      t3.appendChild(menuTile("🤖", "IA des bots", goSection("settings")));
+      t3.appendChild(menuTile("🔒", "Confidentialité", goSection("settings")));
+      t3.appendChild(menuTile("🌍", "Langue", goSection("settings")));
+      t3.appendChild(menuTile("🖼️", "Changer ma photo", chooseMyPhoto));
+      t3.appendChild(menuTile("📤", "Exporter mes données", exportData));
+      t3.appendChild(menuTile("❓", "Aide", function () { state.menuView = "help"; save(); renderMenu(); }));
+      t3.appendChild(menuTile("ℹ️", "À propos", function () { state.menuView = "about"; save(); renderMenu(); }));
+      card.appendChild(t3);
+
+      var info = el("p", "settings-note", "FUSUS · prototype local · version 4 — menu façon Facebook, thème bleu clair.");
+      card.appendChild(info);
+    }
+
+    if (view === "games") {
+      card.appendChild(el("p", "muted", "Deux petits jeux jouables tout de suite, sans serveur."));
+      /* --- devine le nombre --- */
+      var g1b = el("div", "fu-game");
+      g1b.appendChild(el("b", null, "🎯 Devine le nombre"));
+      g1b.appendChild(el("div", "fu-mini", "Je pense à un nombre entre 1 et 100. À toi de le trouver."));
+      if (!state.guessTarget) { state.guessTarget = 1 + Math.floor(Math.random() * 100); state.guessTries = 0; }
+      var rowG = el("div"); rowG.style.display = "flex"; rowG.style.gap = "8px"; rowG.style.marginTop = "10px";
+      var inG = doc.createElement("input"); inG.type = "number"; inG.min = "1"; inG.max = "100"; inG.className = "fu-input"; inG.placeholder = "1 – 100"; inG.style.flex = "1";
+      var btG = el("button", "primary", "Essayer"); btG.type = "button";
+      var fbG = el("div", "fu-mini"); fbG.id = "guessFeed"; fbG.style.marginTop = "8px";
+      fbG.textContent = state.guessBest ? "Record : " + state.guessBest + " essai(s)" : "";
+      var playG = function () {
+        var v = parseInt(inG.value, 10);
+        if (!v) { fbG.textContent = "Entre un nombre entre 1 et 100."; return; }
+        state.guessTries = (state.guessTries || 0) + 1;
+        if (v === state.guessTarget) {
+          fbG.textContent = "🎉 Gagné en " + state.guessTries + " essai(s) !";
+          if (!state.guessBest || state.guessTries < state.guessBest) state.guessBest = state.guessTries;
+          state.guessTarget = 1 + Math.floor(Math.random() * 100); state.guessTries = 0;
+          save();
+        } else {
+          fbG.textContent = (v < state.guessTarget ? "⬆️ Plus grand" : "⬇️ Plus petit") + " · essai n°" + state.guessTries;
+          save();
+        }
+        inG.value = "";
+      };
+      btG.onclick = playG;
+      inG.onkeydown = function (e) { if (e.key === "Enter" || e.keyCode === 13) { e.preventDefault(); playG(); } };
+      rowG.appendChild(inG); rowG.appendChild(btG);
+      g1b.appendChild(rowG); g1b.appendChild(fbG);
+      card.appendChild(g1b);
+
+      /* --- pierre feuille ciseaux --- */
+      var g2 = el("div", "fu-game");
+      g2.appendChild(el("b", null, "✊ Pierre · feuille · ciseaux"));
+      var sc = el("div", "fu-game-score", "Score : " + state.rps.w + " victoire(s) · " + state.rps.l + " défaite(s)");
+      sc.id = "rpsScore";
+      g2.appendChild(sc);
+      var rowR = el("div"); rowR.style.display = "flex"; rowR.style.gap = "8px"; rowR.style.marginTop = "10px"; rowR.style.flexWrap = "wrap";
+      var resR = el("div", "fu-mini"); resR.id = "rpsFeed"; resR.style.marginTop = "8px";
+      each([["✊", "pierre"], ["✋", "feuille"], ["✌️", "ciseaux"]], function (opt) {
+        var b = el("button", "primary", opt[0]); b.type = "button";
+        b.onclick = function () {
+          var picks = ["pierre", "feuille", "ciseaux"];
+          var bot = picks[Math.floor(Math.random() * 3)];
+          var mine = opt[1], out;
+          if (mine === bot) out = "Égalité (" + mine + ")";
+          else if ((mine === "pierre" && bot === "ciseaux") || (mine === "feuille" && bot === "pierre") || (mine === "ciseaux" && bot === "feuille")) { out = "Tu gagnes ! " + mine + " bat " + bot; state.rps.w++; }
+          else { out = "Perdu… " + bot + " bat " + mine; state.rps.l++; }
+          save();
+          resR.textContent = out;
+          var s2 = $("rpsScore"); if (s2) s2.textContent = "Score : " + state.rps.w + " victoire(s) · " + state.rps.l + " défaite(s)";
+        };
+        rowR.appendChild(b);
+      });
+      g2.appendChild(rowR); g2.appendChild(resR);
+      card.appendChild(g2);
+    }
+
+    if (view === "market") {
+      card.appendChild(el("p", "muted", "Espace magasin : vends, achète ou propose un service près de chez toi."));
+      var form = el("div");
+      form.style.display = "flex"; form.style.gap = "8px"; form.style.flexWrap = "wrap"; form.style.marginBottom = "12px";
+      var tIn = doc.createElement("input"); tIn.className = "fu-input"; tIn.id = "marketTitle"; tIn.placeholder = "Article ou service"; tIn.style.flex = "1 1 160px";
+      var pIn = doc.createElement("input"); pIn.className = "fu-input"; pIn.id = "marketPrice"; pIn.placeholder = "Prix (ex. 15 000 FCFA)"; pIn.style.flex = "1 1 120px";
+      var bIn = el("button", "primary", "Publier"); bIn.type = "button";
+      var addM = function () {
+        var t = trim(tIn.value);
+        if (!t) { tIn.focus(); return; }
+        state.market.unshift({ id: uid("m"), title: t.slice(0, 60), price: trim(pIn.value) || "Prix à discuter", place: trim(state.name) || "N’Djamena", owner: state.name || "Moi", letter: myInitials(), photo: null });
+        tIn.value = ""; pIn.value = ""; save();
+        notify("🛒", "Annonce publiée dans l’espace magasin");
+        renderMenu();
+      };
+      bIn.onclick = addM;
+      form.appendChild(tIn); form.appendChild(pIn); form.appendChild(bIn);
+      card.appendChild(form);
+      each(state.market, function (m) {
+        var row = el("div", "fu-row");
+        row.appendChild(makeAvatar(null, m.letter || initials(m.owner), 44));
+        var meta = el("div"); meta.style.flex = "1"; meta.style.minWidth = "0";
+        meta.appendChild(el("b", null, m.title));
+        meta.appendChild(el("div", "fu-mini", m.place + " · " + m.owner));
+        meta.appendChild(el("div", "fu-price", m.price));
+        row.appendChild(meta);
+        var write = el("button", "primary", "Écrire"); write.type = "button";
+        write.onclick = function () {
+          var c = null;
+          each(state.convs, function (x) { if (x.name === m.owner) c = x; });
+          if (!c) { c = { id: uid("c"), name: m.owner, letter: m.letter || initials(m.owner), msgs: [] }; state.convs.push(c); save(); }
+          openChatSpace(c.id);
+        };
+        row.appendChild(write);
+        card.appendChild(row);
+      });
+      if (!state.market.length) card.appendChild(el("div", "friend-empty", "Aucune annonce pour le moment."));
+    }
+
+    if (view === "news") {
+      card.appendChild(el("p", "muted", "Les annonces et actualités de la communauté FUSUS."));
+      var nIn = doc.createElement("input"); nIn.className = "fu-input"; nIn.id = "newsTitle"; nIn.placeholder = "Publier une actualité…"; nIn.style.width = "100%";
+      var nB = el("button", "primary", "Publier"); nB.type = "button"; nB.style.marginTop = "8px";
+      nB.onclick = function () {
+        var t = trim(nIn.value);
+        if (!t) { nIn.focus(); return; }
+        state.news.unshift({ id: uid("n"), title: t.slice(0, 120), source: state.name || "Moi", ts: Date.now(), body: "" });
+        nIn.value = ""; save(); notify("📰", "Actualité publiée"); renderMenu();
+      };
+      card.appendChild(nIn); card.appendChild(nB);
+      each(state.news, function (n) {
+        var row = el("div", "fu-row");
+        row.style.alignItems = "flex-start";
+        row.appendChild(makeAvatar(null, "📰", 40));
+        var meta = el("div"); meta.style.flex = "1"; meta.style.minWidth = "0";
+        meta.appendChild(el("b", null, n.title));
+        if (n.body) meta.appendChild(el("div", "fu-mini", n.body));
+        meta.appendChild(el("div", "fu-mini", n.source + " · " + ago(n.ts)));
+        row.appendChild(meta);
+        card.appendChild(row);
+      });
+      card.appendChild(el("p", "settings-note", "Flux communautaire local. Pour de vraies actualités, il faudra brancher une API d’actualités côté serveur."));
+    }
+
+    if (view === "creategroup") {
+      card.appendChild(el("p", "muted", "Crée un groupe ou une communauté : un espace pour rassembler des personnes autour d’un sujet."));
+      var wrapF = el("div");
+      wrapF.style.display = "grid";
+      wrapF.style.gap = "10px";
+      wrapF.style.maxWidth = "520px";
+      var nIn2 = doc.createElement("input");
+      nIn2.className = "fu-input"; nIn2.id = "cgName"; nIn2.placeholder = "Nom du groupe (ex. Tech N’Djamena)"; nIn2.maxLength = 50;
+      var dIn = doc.createElement("textarea");
+      dIn.className = "fu-input"; dIn.id = "cgDesc"; dIn.placeholder = "À quoi sert ce groupe ? (description)";
+      dIn.rows = 3; dIn.style.resize = "vertical"; dIn.maxLength = 300;
+      var sel = doc.createElement("select");
+      sel.className = "fu-input"; sel.id = "cgPrivacy";
+      each([["public", "Public — tout le monde peut voir"], ["prive", "Privé — sur invitation"]], function (o) {
+        var op = doc.createElement("option"); op.value = o[0]; op.textContent = o[1]; sel.appendChild(op);
+      });
+      var rowPhoto = el("div");
+      rowPhoto.style.display = "flex"; rowPhoto.style.gap = "8px"; rowPhoto.style.alignItems = "center"; rowPhoto.style.flexWrap = "wrap";
+      var photoB = el("button", "secondary", "🖼️ Ajouter une photo"); photoB.type = "button";
+      var photoState = { src: null };
+      var photoPrev = el("div", "fu-mini", "Aucune photo");
+      photoB.onclick = function () {
+        pickImage(function (file) {
+          shrink(file, 400, function (src) { photoState.src = src; photoPrev.textContent = "Photo ajoutée ✅"; });
+        });
+      };
+      rowPhoto.appendChild(photoB); rowPhoto.appendChild(photoPrev);
+      var createB = el("button", "primary", "Créer le groupe"); createB.type = "button";
+      createB.onclick = function () {
+        var nm = trim(nIn2.value);
+        if (!nm) { nIn2.focus(); return; }
+        var g = {
+          id: uid("g"), name: nm.slice(0, 50), desc: trim(dIn.value).slice(0, 300),
+          privacy: sel.value, members: 1, joined: true, owner: state.name || "Moi",
+          letter: initials(nm), photo: photoState.src
+        };
+        state.groups.unshift(g);
+        save();
+        try { cloudCreateGroup(g); } catch (e) {}
+        notify("👥", "Groupe « " + g.name + " » créé");
+        state.menuView = "hub";
+        save();
+        try { window.show("groups", null); } catch (e) {}
+      };
+      wrapF.appendChild(nIn2); wrapF.appendChild(dIn); wrapF.appendChild(sel); wrapF.appendChild(rowPhoto); wrapF.appendChild(createB);
+      card.appendChild(wrapF);
+      card.appendChild(el("p", "settings-note", "Le groupe apparaît ensuite dans « Groupes », avec sa description et son nombre de membres."));
+    }
+
+    if (view === "help") {
+      card.appendChild(el("p", "muted", "Tout ce qu’il faut savoir pour utiliser FUSUS."));
+      each([
+        ["Publier", "Accueil → écris ton texte, ajoute une photo, puis « Publier »."],
+        ["Stories", "Touche « + Créer une story » : ta story apparaît au premier rang."],
+        ["Photo de profil", "Profil → touche ton avatar, ou Paramètres → Gestion de FUSUS."],
+        ["Messages", "Messages → touche une conversation : espace plein écran avec appels, photos et vocaux."],
+        ["Bots", "Paramètres → Gestion de FUSUS → IA des bots, pour brancher une clé et des réponses plus naturelles."],
+        ["Sauvegarde", "Paramètres → Mes données FUSUS → Exporter / Importer."]
+      ], function (f) {
+        var row = el("div", "fu-row");
+        var meta = el("div"); meta.style.minWidth = "0";
+        meta.appendChild(el("b", null, f[0]));
+        meta.appendChild(el("div", "fu-mini", f[1]));
+        row.appendChild(meta);
+        card.appendChild(row);
+      });
+    }
+
+    if (view === "about") {
+      var panel = el("div", "creator-panel");
+      panel.appendChild(el("div", null, "FUSUS"));
+      panel.appendChild(el("b", null, "Connect. Share. Discover."));
+      panel.appendChild(el("p", null, "Réseau social indépendant · version 4 (prototype)"));
+      panel.appendChild(el("small", null, "Créé par ISAAC TOGYALLAH"));
+      card.appendChild(panel);
+      card.appendChild(el("p", "settings-note", "Application locale : les données restent sur ton appareil. Aucune information n’est envoyée à un serveur, sauf si tu actives une connexion IA."));
+    }
+
+    sec.appendChild(card);
+  }
+
+  /* ------------------------- navigation ------------------------- */
+  var RENDERERS = {
+    home: function () { renderFeed(); },
+    profile: function () { applyProfile(); renderProfileExtra(); },
+    notifications: renderNotifications,
+    explore: renderExplore,
+    messages: renderMessages,
+    videos: renderVideos,
+    friends: renderFriends,
+    groups: renderGroups,
+    saved: renderSaved,
+    memories: renderMemories,
+    events: renderEvents,
+    settings: function () { applyProfile(); renderSettingsManage(); },
+    menu: renderMenu
+  };
+  var baseShow = window.show;
+  window.show = function (id, btn) {
+    if (typeof baseShow === "function") { try { baseShow(id, btn); } catch (e) {} }
+    var target = $(id);
+    if (target && target.className.indexOf("active") === -1) target.className += " active";
+    each(all(".navitem"), function (n) {
+      var oc = n.getAttribute("onclick") || "";
+      if (oc.indexOf("'" + id + "'") !== -1) n.className = "navitem active"; else n.className = "navitem";
+    });
+    var r = RENDERERS[id];
+    if (r) { try { r(); } catch (e) { if (window.console) console.warn("FUSUS " + id + ":", e); } }
+    var t2 = $(id);
+    if (t2 && t2.className.indexOf("active") === -1) t2.className += " active";
+  };
+
+  /* ------------------------- clics globaux ------------------------- */
+  doc.addEventListener("click", function (e) {
+    var t = e.target;
+    if (!t || t.nodeType !== 1) return;
+    if (up(t, ".story.add")) { e.preventDefault(); addStory(); return; }
+    if (up(t, "#profile .avatar")) { e.preventDefault(); chooseMyPhoto(); return; }
+  }, false);
+
+  /* ------------------------- démarrage ------------------------- */
+  function boot() {
+    load(); seed();
+    ensureAssistantConv();
+    applyProfile();
+    renderFeed(); renderStories();
+    /* les autres sections se remplissent dès qu'on les ouvre (show) */
+    renderProfileExtra(); renderNotifications(); renderExplore(); renderMessages();
+    renderFriends(); renderGroups(); renderSaved(); renderMemories(); renderEvents(); renderVideos();
+    renderSettingsManage();
+    var pav = $("profile") ? $("profile").querySelector(".avatar") : null;
+    if (pav) { pav.title = "Ajouter / changer ma photo de profil"; pav.style.cursor = "pointer"; }
+    var addCard = doc.querySelector(".story.add");
+    if (addCard) addCard.title = "Créer une story avec une photo";
+    var ex = $("expSearch"); if (ex) ex.value = "";
+    injectMenuButton();
+    paintStoryAddCard();
+    setupComposer();
+    try { cloudBoot(); } catch (e) {}
+  }
+  if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", boot);
+  else boot();
+  setTimeout(function () { try { applyProfile(); renderFeed(); } catch (e) {} }, 500);
+
+          /* =====================================================================
+     FUSUS — COUCHE SUPABASE : comptes email, fil partagé, stories,
+     groupes et messagerie. Le mode local reste actif si le réseau ou le
+     CDN est indisponible : rien ne casse, tout continue de fonctionner.
+     ===================================================================== */
+  var SB_URL = "https://newtpidxfhnbzrlzuqtn.supabase.co";
+  var SB_KEY = "sb_publishable_laob7JVGkpIYiEXM-FFvsw_etSYif8D";
+  var SB_BUCKET = "fusus-media";
+
+  var cloud = {
+    user: null, profile: null, ready: false, mode: "local",
+    realtime: false, lastSync: 0, err: null, prompted: false, busy: false
+  };
+
+  function noop() {}
+  function shortErr(e) {
+    if (!e) return "erreur inconnue";
+    if (typeof e === "string") return e;
+    return e.message || e.error_description || e.msg || e.hint || "erreur";
+  }
+  function sb() {
+    if (window.fususSupabase) return window.fususSupabase;
+    try {
+      if (window.supabase && typeof window.supabase.createClient === "function") {
+        window.fususSupabase = window.supabase.createClient(SB_URL, SB_KEY);
+      }
+    } catch (e) {}
+    return window.fususSupabase || null;
+  }
+  function cloudLogged() { return !!(sb() && cloud.user); }
+  function cloudModeLabel() {
+    if (cloud.user) return "Connecté · " + (cloud.user.email || "compte FUSUS");
+    return "Mode local (non connecté)";
+  }
+
+  /* ---------------- conversion dataURL → Blob ---------------- */
+  function dataUrlToBlob(dataUrl) {
+    try {
+      var s = String(dataUrl || "");
+      if (s.indexOf("data:") !== 0) return null;
+      var parts = s.split(",");
+      var mime = (parts[0].match(/:(.*?);/) || [])[1] || "image/jpeg";
+      var bin = window.atob(parts[1] || "");
+      var arr = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+      return new Blob([arr], { type: mime });
+    } catch (e) { return null; }
+  }
+
+  function cloudUpload(dataUrl, cb) {
+    var c = sb();
+    if (!c || !cloud.user) return cb(null, "non connecté");
+    var blob = dataUrlToBlob(dataUrl);
+    if (!blob) return cb(null, "média invalide");
+    var ext = blob.type.indexOf("video") === 0 ? "mp4" : "jpg";
+    var path = cloud.user.id + "/" + Date.now() + "-" + Math.random().toString(36).slice(2, 7) + "." + ext;
+    try {
+      c.storage.from(SB_BUCKET).upload(path, blob, { contentType: blob.type, upsert: false }).then(function (r) {
+        if (r.error) return cb(null, shortErr(r.error));
+        var pub = c.storage.from(SB_BUCKET).getPublicUrl(path);
+        cb(pub && pub.data ? pub.data.publicUrl : null, null);
+      })["catch"](function (e) { cb(null, shortErr(e)); });
+    } catch (e) { cb(null, shortErr(e)); }
+  }
+
+  /* ---------------- session / authentification ---------------- */
+  function sbInitAuth() {
+    var c = sb();
+    if (!c) { cloudUpdatePrompt(); return; }
+    try {
+      c.auth.getSession().then(function (r) {
+        var s = r && r.data ? r.data.session : null;
+        cloud.ready = true;
+        if (s && s.user) cloudSetUser(s.user);
+        else { cloudUpdatePrompt(); cloudRefreshFeed(); }
+      })["catch"](function () { cloud.ready = true; cloudUpdatePrompt(); });
+      c.auth.onAuthStateChange(function (evt, s) {
+        if (s && s.user) cloudSetUser(s.user);
+        else if (evt === "SIGNED_OUT") {
+          cloud.user = null; cloud.profile = null; cloud.mode = "local";
+          cloudUpdatePrompt(); renderMenu();
+        }
+      });
+    } catch (e) {}
+  }
+
+  function cloudSetUser(u) {
+    cloud.user = u; cloud.mode = "connecte"; cloud.ready = true;
+    cloudUpdatePrompt();
+    cloudLoadProfile(function () {
+      cloudRefreshAll();
+      cloudRealtime();
+    });
+    try { renderMenu(); } catch (e) {}
+  }
+
+  function cloudLoadProfile(cb) {
+    var c = sb(), u = cloud.user;
+    if (!c || !u) return cb && cb();
+    c.from("profiles").select("*").eq("id", u.id).then(function (r) {
+      var p = (r.data || [])[0];
+      if (r.error) cloud.err = shortErr(r.error);
+      if (p) {
+        cloud.profile = p;
+        if (p.full_name && !state.name) state.name = p.full_name;
+        if (p.bio && !state.bio) state.bio = p.bio;
+        if (p.avatar_url && !state.avatar) state.avatar = p.avatar_url;
+        save();
+        try { applyProfile(); renderFeed(); renderProfileExtra(); } catch (e) {}
+      } else {
+        cloudSaveProfile({ full_name: state.name || (u.email || "").split("@")[0], username: (u.email || "membre").split("@")[0] });
+      }
+      cb && cb();
+    })["catch"](function () { cb && cb(); });
+  }
+
+  function cloudSaveProfile(patch) {
+    var c = sb();
+    if (!c || !cloud.user) return;
+    var row = {};
+    for (var k in patch) if (patch[k] !== undefined && patch[k] !== null) row[k] = patch[k];
+    if (!Object.keys(row).length) return;
+    c.from("profiles").select("id").eq("id", cloud.user.id).then(function (r) {
+      var exists = ((r.data || [])[0] || null);
+      if (exists) c.from("profiles").update(row).eq("id", cloud.user.id).then(noop)["catch"](noop);
+      else {
+        row.id = cloud.user.id;
+        c.from("profiles").insert(row).then(noop)["catch"](noop);
+      }
+    })["catch"](noop);
+  }
+
+  function cloudSaveAvatar(src) {
+    if (!cloudLogged()) return;
+    cloudUpload(src, function (url, err) {
+      if (!url) return;
+      cloudSaveProfile({ avatar_url: url });
+      if (cloud.profile) cloud.profile.avatar_url = url;
+    });
+  }
+
+  function cloudSignIn(email, pass, done) {
+    var c = sb();
+    if (!c) return done("Supabase indisponible : vérifie ta connexion internet.");
+    c.auth.signInWithPassword({ email: email, password: pass }).then(function (r) {
+      if (r.error) return done(shortErr(r.error));
+      if (r.data && r.data.user) { cloudSetUser(r.data.user); return done(null, "Bienvenue sur FUSUS !"); }
+      done("Connexion impossible.");
+    })["catch"](function (e) { done(shortErr(e)); });
+  }
+
+  function cloudSignUp(email, pass, name, done) {
+    var c = sb();
+    if (!c) return done("Supabase indisponible : vérifie ta connexion internet.");
+    var pseudo = (email.split("@")[0] || "membre").replace(/[^a-zA-Z0-9_]/g, "") + Math.floor(Math.random() * 90 + 10);
+    c.auth.signUp({
+      email: email, password: pass,
+      options: { data: { full_name: name || email.split("@")[0], username: pseudo } }
+    }).then(function (r) {
+      if (r.error) return done(shortErr(r.error));
+      if (r.data && r.data.session && r.data.user) {
+        cloudSetUser(r.data.user);
+        return done(null, "Compte créé, tu es connecté !");
+      }
+      done(null, "Compte créé ! Vérifie ta boîte mail pour confirmer, puis connecte-toi.");
+    })["catch"](function (e) { done(shortErr(e)); });
+  }
+
+  function cloudSignOut() {
+    var c = sb();
+    if (!c) return;
+    c.auth.signOut().then(function () {
+      cloud.user = null; cloud.profile = null; cloud.mode = "local";
+      cloudUpdatePrompt(); try { renderMenu(); } catch (e) {}
+      notify("👋", "Tu es déconnecté. L’application reste utilisable en local.");
+    })["catch"](noop);
+  }
+
+  /* ---------------- fil : lecture ---------------- */
+  function cloudRefreshFeed(cb) {
+    var c = sb();
+    if (!c) { if (cb) cb(); return; }
+    var done = 0, posts = [], likes = [], comments = [], profs = {};
+    function step() { if (++done < 4) return; cloudMergeFeed(posts, likes, comments, profs); if (cb) cb(); }
+    function grab(tbl, store, limit) {
+      c.from(tbl).select("*").limit(limit).then(function (r) {
+        if (r.error) cloud.err = shortErr(r.error);
+        else store(r.data || []);
+        step();
+      })["catch"](function () { step(); });
+    }
+    c.from("posts").select("*").order("created_at", { ascending: false }).limit(60).then(function (r) {
+      if (r.error) cloud.err = shortErr(r.error); else posts = r.data || [];
+      step();
+    })["catch"](function () { step(); });
+    grab("likes", function (d) { likes = d; }, 1000);
+    grab("comments", function (d) { comments = d; }, 1000);
+    c.from("profiles").select("*").limit(300).then(function (r) {
+      each(r.data || [], function (p) { profs[p.id] = p; });
+      step();
+    })["catch"](function () { step(); });
+  }
+
+  function cloudRowToPost(r, likes, comments, profs) {
+    var pr = profs[r.user_id] || {};
+    var name = pr.full_name || pr.username || "Membre FUSUS";
+    var mine = !!(cloud.user && r.user_id === cloud.user.id);
+    var lk = [], cm = [];
+    each(likes, function (l) { if (l.post_id === r.id) lk.push(l); });
+    each(comments, function (c2) {
+      if (c2.post_id !== r.id) return;
+      var who = (profs[c2.user_id] || {}).full_name || (profs[c2.user_id] || {}).username || "Membre";
+      cm.push({ who: c2.user_id === (cloud.user && cloud.user.id) ? (state.name || "Moi") : who, text: c2.content || "" });
+    });
+    var liked = false;
+    each(lk, function (l) { if (cloud.user && l.user_id === cloud.user.id) liked = true; });
+    var isVideo = (r.media_type === "video") || (!r.media_type && !!r.video_url);
+    var media = r.video_url || r.media_url || null;
+    return {
+      id: r.id, cloud: true, author: name, letter: initials(name), avatar: pr.avatar_url || null,
+      text: r.caption || r.content || "",
+      photo: isVideo ? null : (r.media_url || null),
+      video: isVideo ? media : null,
+      ts: Date.parse(r.created_at) || Date.now(),
+      likes: lk.length, liked: liked, comments: cm, mine: mine
+    };
+  }
+
+  function cloudMergeFeed(rows, likes, comments, profs) {
+    var kept = [], seen = {};
+    each(state.posts, function (p) { if (!p.cloud) kept.push(p); });
+    each(state.posts, function (p) { if (p.cloudId) seen[p.cloudId] = true; });
+    var out = kept.slice();
+    each(rows, function (r) { if (seen[r.id]) return; out.push(cloudRowToPost(r, likes, comments, profs)); });
+    /* dès que de vraies publications existent, on retire les exemples de démonstration */
+    if (rows.length) {
+      var real = [];
+      each(out, function (p) { if (!p.demo) real.push(p); });
+      out = real;
+    }
+    out.sort(function (a, b) { return (b.ts || 0) - (a.ts || 0); });
+    state.posts = out;
+    cloud.lastSync = Date.now();
+    save();
+    try { renderFeed(); renderProfileExtra(); renderExplore(); renderMemories(); } catch (e) {}
+    cloudUpdatePrompt();
+  }
+
+  /* ---------------- fil : écriture ---------------- */
+  function cloudPushPost(p) {
+    var c = sb();
+    if (!c || !cloud.user) return false;
+    var media = p.photo || p.video || null;
+    function insertRow(mediaUrl) {
+      var row = { user_id: cloud.user.id, content: p.text || "" };
+      if (mediaUrl) row.media_url = mediaUrl;
+      if (p.video) { row.media_type = "video"; row.video_url = mediaUrl || null; }
+      else if (p.photo) { row.media_type = "image"; }
+      c.from("posts").insert(row).select().then(function (r) {
+        if (r.error) {
+          /* schéma plus simple : on retente sans les colonnes optionnelles */
+          var minimal = { user_id: cloud.user.id, content: p.text || "" };
+          if (mediaUrl) minimal.media_url = mediaUrl;
+          c.from("posts").insert(minimal).select().then(function (r2) {
+            if (r2.error) { notify("⚠️", "Publication non partagée : " + shortErr(r2.error)); return; }
+            var row2 = (r2.data || [])[0];
+            if (row2 && row2.id) { p.cloudId = row2.id; save(); }
+          })["catch"](function (e) { notify("⚠️", shortErr(e)); });
+          return;
+        }
+        var row2 = (r.data || [])[0];
+        if (row2 && row2.id) { p.cloudId = row2.id; save(); }
+      })["catch"](function (e) { notify("⚠️", shortErr(e)); });
+    }
+    if (media && dataUrlToBlob(media)) {
+      cloudUpload(media, function (url, err) {
+        /* pas de Storage disponible ? on garde l’image dans la ligne (plus lourd) */
+        if (url) return insertRow(url);
+        if (String(media).length < 700000) return insertRow(media);
+        insertRow(null);
+      });
+    } else {
+      insertRow(media || null);
+    }
+    return true;
+  }
+
+  function cloudPostId(p) { return p ? (p.cloudId || (p.cloud ? p.id : null)) : null; }
+
+  function cloudSyncLike(p) {
+    var c = sb();
+    if (!c || !cloud.user || !p) return;
+    var pid = cloudPostId(p);
+    if (!pid) return;
+    if (p.liked) {
+      c.from("likes").insert({ post_id: pid, user_id: cloud.user.id }).then(noop)["catch"](noop);
+    } else {
+      c.from("likes").delete().eq("post_id", pid).eq("user_id", cloud.user.id).then(noop)["catch"](noop);
+    }
+  }
+
+  function cloudAddComment(p, text) {
+    var c = sb();
+    if (!c || !cloud.user || !p) return;
+    var pid = cloudPostId(p);
+    if (!pid) return;
+    c.from("comments").insert({ post_id: pid, user_id: cloud.user.id, content: text }).then(noop)["catch"](noop);
+  }
+
+  function cloudDeletePost(p) {
+    var c = sb();
+    if (!c || !cloud.user || !p) return;
+    var pid = cloudPostId(p);
+    if (!pid) return;
+    c.from("posts").delete().eq("id", pid).then(noop)["catch"](noop);
+  }
+
+  /* ---------------- stories ---------------- */
+  function cloudAddStory(src) {
+    var c = sb();
+    if (!c || !cloud.user) return;
+    cloudUpload(src, function (url) {
+      if (!url) return;
+      c.from("stories").insert({ user_id: cloud.user.id, media_url: url }).then(noop)["catch"](noop);
+    });
+  }
+
+  function cloudRefreshStories(cb) {
+    var c = sb();
+    if (!c) { if (cb) cb(); return; }
+    c.from("stories").select("*").order("created_at", { ascending: false }).limit(40).then(function (r) {
+      if (r.error) { if (cb) cb(); return; }
+      var rows = r.data || [];
+      c.from("profiles").select("*").limit(300).then(function (r2) {
+        var profs = {};
+        each(r2.data || [], function (p) { profs[p.id] = p; });
+        var local = [];
+        each(state.stories, function (s) { if (typeof s === "string" || !s.cloud) local.push(s); });
+        var out = local.slice();
+        each(rows, function (row) {
+          var pr = profs[row.user_id] || {};
+          var nm = pr.full_name || pr.username || "Membre";
+          out.push({
+            url: row.media_url,
+            name: row.user_id === (cloud.user && cloud.user.id) ? "Ma story" : nm,
+            mine: !!(cloud.user && row.user_id === cloud.user.id),
+            cloud: true, id: row.id
+          });
+        });
+        state.stories = out;
+        try { renderStories(); } catch (e) {}
+        if (cb) cb();
+      })["catch"](function () { if (cb) cb(); });
+    })["catch"](function () { if (cb) cb(); });
+  }
+
+  /* ---------------- groupes ---------------- */
+  function cloudCreateGroup(g) {
+    var c = sb();
+    if (!c || !cloud.user) return;
+    var row = { name: g.name, description: g.desc || "", privacy: g.privacy || "public", owner_id: cloud.user.id };
+    c.from("groups").insert(row).select().then(function (r) {
+      if (r.error) { notify("⚠️", "Groupe gardé en local : " + shortErr(r.error)); return; }
+      var g2 = (r.data || [])[0];
+      if (!g2) return;
+      g.cloudId = g2.id;
+      save();
+      c.from("group_members").insert({ group_id: g2.id, user_id: cloud.user.id, role: "owner" }).then(noop)["catch"](noop);
+    })["catch"](function (e) { notify("⚠️", shortErr(e)); });
+  }
+
+  function cloudRefreshGroups(cb) {
+    var c = sb();
+    if (!c) { if (cb) cb(); return; }
+    c.from("groups").select("*").limit(60).then(function (r) {
+      if (r.error) { if (cb) cb(); return; }
+      var rows = r.data || [];
+      c.from("profiles").select("*").limit(300).then(function (r2) {
+        var profs = {};
+        each(r2.data || [], function (p) { profs[p.id] = p; });
+        var kept = [];
+        each(state.groups, function (g) { if (!g.cloud) kept.push(g); });
+        var out = kept.slice();
+        each(rows, function (row) {
+          var pr = profs[row.owner_id] || {};
+          out.push({
+            id: row.id, cloud: true, cloudId: row.id, name: row.name,
+            desc: row.description || "", privacy: row.privacy || "public",
+            members: 1, joined: !!(cloud.user && row.owner_id === cloud.user.id),
+            owner: pr.full_name || pr.username || "Membre", letter: initials(row.name || "G"),
+            photo: row.cover_url || null
+          });
+        });
+        state.groups = out;
+        save();
+        try { renderGroups(); } catch (e) {}
+        if (cb) cb();
+      })["catch"](function () { if (cb) cb(); });
+    })["catch"](function () { if (cb) cb(); });
+  }
+
+  /* ---------------- messagerie ---------------- */
+  function cloudRefreshConvs(cb) {
+    var c = sb();
+    if (!c || !cloud.user) { if (cb) cb(); return; }
+    c.from("conversation_members").select("*").eq("user_id", cloud.user.id).then(function (r) {
+      if (r.error || !(r.data || []).length) { if (cb) cb(); return; }
+      var ids = [];
+      each(r.data, function (m) { ids.push(m.conversation_id); });
+      c.from("conversation_members").select("*").in("conversation_id", ids).then(function (r2) {
+        var members = r2.data || [];
+        c.from("profiles").select("*").limit(300).then(function (r3) {
+          var profs = {};
+          each(r3.data || [], function (p) { profs[p.id] = p; });
+          c.from("messages").select("*").in("conversation_id", ids).limit(500).then(function (r4) {
+            cloudMergeConvs(ids, members, profs, r4.data || []);
+            if (cb) cb();
+          })["catch"](function () { if (cb) cb(); });
+        })["catch"](function () { if (cb) cb(); });
+      })["catch"](function () { if (cb) cb(); });
+    })["catch"](function () { if (cb) cb(); });
+  }
+
+  function cloudMergeConvs(ids, members, profs, msgs) {
+    var fresh = [];
+    each(ids, function (id) {
+      var other = null;
+      each(members, function (m) {
+        if (m.conversation_id === id && (!cloud.user || m.user_id !== cloud.user.id) && !other) other = m;
+      });
+      var pr = other ? (profs[other.user_id] || {}) : {};
+      var name = pr.full_name || pr.username || "Membre FUSUS";
+      var list = [];
+      each(msgs, function (m) {
+        if (m.conversation_id !== id) return;
+        list.push({ me: !!(cloud.user && m.sender_id === cloud.user.id), text: m.content || "", ts: Date.parse(m.created_at) || Date.now() });
+      });
+      list.sort(function (a, b) { return a.ts - b.ts; });
+      var existing = null;
+      each(state.convs, function (c) { if (c.cloudId === id) existing = c; });
+      var conv = existing || { id: "sb_" + id, cloudId: id, cloud: true, name: name, letter: initials(name), avatar: pr.avatar_url || null, msgs: [] };
+      conv.name = name; conv.letter = initials(name); conv.avatar = pr.avatar_url || null;
+      conv.msgs = list; conv.cloud = true; conv.cloudId = id;
+      if (!existing) fresh.push(conv);
+    });
+    /* une conversation réelle remplace le contact de démonstration du même nom */
+    var names = {};
+    each(fresh, function (c) { names[String(c.name || "").toLowerCase()] = true; });
+    each(state.convs, function (c) { if (c.cloud) names[String(c.name || "").toLowerCase()] = true; });
+    var kept = [];
+    each(state.convs, function (c) {
+      if (c.cloud) return;
+      if (!c.assistant && names[String(c.name || "").toLowerCase()]) return;
+      kept.push(c);
+    });
+    state.convs = kept.concat(fresh);
+    save();
+    try { renderMessages(); } catch (e) {}
+    if (state.openConv) {
+      var open = convById(state.openConv);
+      if (open && open.cloud) { try { renderThread(open); } catch (e) {} }
+    }
+  }
+
+  function cloudInsertMessage(convId, text) {
+    var c = sb();
+    if (!c || !cloud.user) return false;
+    c.from("messages").insert({ conversation_id: convId, sender_id: cloud.user.id, content: text }).then(noop)["catch"](noop);
+    return true;
+  }
+
+  function cloudSendMessage(conv, text) {
+    if (!cloudLogged() || !conv || conv.assistant) return false;
+    if (conv.cloudId) return cloudInsertMessage(conv.cloudId, text);
+    return false;
+  }
+
+  function cloudStartConv(prof) {
+    var c = sb();
+    if (!c || !cloud.user) return;
+    c.from("conversations").insert({}).select().then(function (r) {
+      var conv = (r.data || [])[0];
+      if (r.error || !conv) {
+        /* certaines bases exigent un titre */
+        c.from("conversations").insert({ title: "Discussion", is_group: false }).select().then(function (r2) {
+          var cv = (r2.data || [])[0];
+          if (r2.error || !cv) return notify("⚠️", "Impossible de créer la conversation : " + shortErr(r2.error || r.error));
+          cloudJoinConv(cv, prof);
+        })["catch"](function (e) { notify("⚠️", shortErr(e)); });
+        return;
+      }
+      cloudJoinConv(conv, prof);
+    })["catch"](function (e) { notify("⚠️", shortErr(e)); });
+  }
+
+  function cloudJoinConv(conv, prof) {
+    var c = sb();
+    c.from("conversation_members").insert([
+      { conversation_id: conv.id, user_id: cloud.user.id },
+      { conversation_id: conv.id, user_id: prof.id }
+    ]).then(function (r) {
+      if (r.error) return notify("⚠️", "Membre non ajouté : " + shortErr(r.error));
+      cloudRefreshConvs(function () {
+        var found = null;
+        each(state.convs, function (x) { if (x.cloudId === conv.id) found = x; });
+        var id = found ? found.id : null;
+        try { window.show("messages", null); } catch (e) {}
+        if (id) { try { openChatSpace(id); } catch (e) {} }
+      });
+    })["catch"](function (e) { notify("⚠️", shortErr(e)); });
+  }
+
+  /* ---------------- temps réel ---------------- */
+  function cloudRealtime() {
+    var c = sb();
+    if (!c || cloud.realtime) return;
+    try {
+      c.channel("fusus-feed")
+        .on("postgres_changes", { event: "*", schema: "public", table: "posts" }, function () { cloudRefreshFeed(); })
+        .subscribe();
+      c.channel("fusus-likes")
+        .on("postgres_changes", { event: "*", schema: "public", table: "likes" }, function () { cloudRefreshFeed(); })
+        .subscribe();
+      c.channel("fusus-comments")
+        .on("postgres_changes", { event: "*", schema: "public", table: "comments" }, function () { cloudRefreshFeed(); })
+        .subscribe();
+      c.channel("fusus-msg")
+        .on("postgres_changes", { event: "INSERT", schema: "public", table: "messages" }, function () { cloudRefreshConvs(); })
+        .subscribe();
+      cloud.realtime = true;
+    } catch (e) {}
+  }
+
+  function cloudRefreshAll() {
+    cloudRefreshFeed();
+    cloudRefreshStories();
+    cloudRefreshGroups();
+    cloudRefreshConvs();
+  }
+
+  /* ---------------- interface : bandeau du fil ---------------- */
+  function cloudUpdatePrompt() {
+    var feed = $("feed");
+    if (!feed) return;
+    var old = $("cloudPrompt");
+    if (old && old.parentNode) old.parentNode.removeChild(old);
+    var card = el("div", "card cardpad");
+    card.id = "cloudPrompt";
+    card.style.marginBottom = "14px";
+    card.style.background = "linear-gradient(135deg,#4a90e2,#7fb3ee)";
+    card.style.color = "#fff";
+    if (!cloudLogged()) {
+      card.appendChild(el("b", null, "Rejoins FUSUS"));
+      var tx = el("div", null, "Crée ton compte avec ton adresse mail pour publier, aimer et discuter avec les autres membres. Sans compte, l’application marche quand même, en local.");
+      tx.style.fontSize = "13px"; tx.style.margin = "6px 0 10px"; tx.style.lineHeight = "1.45";
+      card.appendChild(tx);
+      var row = el("div"); row.style.display = "flex"; row.style.gap = "8px"; row.style.flexWrap = "wrap";
+      var b1 = el("button", "primary", "Se connecter / Créer un compte"); b1.type = "button";
+      b1.style.background = "#fff"; b1.style.color = "#1c2b46";
+      b1.onclick = function () { openCloudAuth(); };
+      row.appendChild(b1);
+      card.appendChild(row);
+    } else {
+      card.appendChild(el("b", null, "Connecté : " + (cloud.user.email || "compte FUSUS")));
+      var st = el("div", null, cloud.lastSync ? "Synchronisé · " + ago(cloud.lastSync) : "Synchronisation…");
+      st.style.fontSize = "12px"; st.style.opacity = ".9"; st.style.marginTop = "4px";
+      card.appendChild(st);
+      var row2 = el("div"); row2.style.display = "flex"; row2.style.gap = "8px"; row2.style.marginTop = "10px"; row2.style.flexWrap = "wrap";
+      var b2 = el("button", "primary", "Mon compte"); b2.type = "button";
+      b2.style.background = "#fff"; b2.style.color = "#1c2b46";
+      b2.onclick = function () { openCloudAuth(); };
+      var b3 = el("button", "primary", "Rafraîchir le fil"); b3.type = "button";
+      b3.style.background = "rgba(255,255,255,.22)"; b3.style.color = "#fff";
+      b3.onclick = function () { cloudRefreshAll(); notify("🔄", "Fil actualisé"); };
+      row2.appendChild(b2); row2.appendChild(b3);
+      card.appendChild(row2);
+    }
+    feed.insertBefore(card, feed.firstChild);
+  }
+
+  /* ---------------- interface : overlay compte ---------------- */
+  function cloudOverlay(id) {
+    var old = $(id);
+    if (old && old.parentNode) old.parentNode.removeChild(old);
+    var ov = el("div", "fu-overlay");
+    ov.id = id;
+    ov.style.background = "rgba(16,26,45,.55)";
+    ov.style.alignItems = "center";
+    ov.style.justifyContent = "center";
+    ov.style.padding = "16px";
+    ov.style.zIndex = "95";
+    var card = el("div", "card cardpad");
+    card.style.cssText = "max-width:440px;width:100%;max-height:88vh;overflow:auto;background:#fff;border-radius:18px";
+    ov.appendChild(card);
+    doc.body.appendChild(ov);
+    return { ov: ov, card: card, close: function () { if (ov.parentNode) ov.parentNode.removeChild(ov); } };
+  }
+
+  function cloudField(card, label, type, id, placeholder) {
+    var lab = el("div", "fu-mini", label);
+    lab.style.margin = "10px 0 4px";
+    card.appendChild(lab);
+    var inp = doc.createElement("input");
+    inp.className = "fu-input"; inp.type = type; inp.id = id; inp.placeholder = placeholder || "";
+    card.appendChild(inp);
+    return inp;
+  }
+
+  function openCloudAuth(tab) {
+    var m = cloudOverlay("cloudAuth");
+    var card = m.card;
+    var head = el("div"); head.style.display = "flex"; head.style.alignItems = "center"; head.style.gap = "10px";
+    var back = el("button", "secondary", "✕"); back.type = "button";
+    back.onclick = m.close;
+    head.appendChild(back);
+    head.appendChild(el("h2", null, "Mon compte FUSUS"));
+    card.appendChild(head);
+
+    if (cloudLogged()) {
+      card.appendChild(el("p", "muted", "Compte : " + (cloud.user.email || "—")));
+      var st = el("div", "fu-mini", cloud.lastSync ? "Dernière synchronisation : " + ago(cloud.lastSync) : "Pas encore synchronisé");
+      card.appendChild(st);
+
+      var nm = cloudField(card, "Nom affiché publiquement", "text", "caName", "Ton nom");
+      nm.value = state.name || "";
+      var bio = doc.createElement("textarea");
+      bio.className = "fu-input"; bio.id = "caBio"; bio.rows = 2; bio.placeholder = "Bio (facultatif)";
+      bio.value = state.bio || "";
+      var labB = el("div", "fu-mini", "Bio"); labB.style.margin = "10px 0 4px";
+      card.appendChild(labB); card.appendChild(bio);
+
+      var row = el("div"); row.style.display = "flex"; row.style.gap = "8px"; row.style.flexWrap = "wrap"; row.style.marginTop = "12px";
+      var saveB = el("button", "primary", "Enregistrer mon profil"); saveB.type = "button";
+      saveB.onclick = function () {
+        state.name = trim(nm.value).slice(0, 40); state.bio = trim(bio.value).slice(0, 160);
+        afterNameChange();
+        cloudSaveProfile({ full_name: state.name || null, bio: state.bio || null });
+        notify("☁️", "Profil enregistré et partagé");
+      };
+      var syncB = el("button", "primary", "Synchroniser"); syncB.type = "button";
+      syncB.onclick = function () { cloudRefreshAll(); notify("🔄", "Synchronisation lancée"); };
+      var outB = el("button", "secondary", "Se déconnecter"); outB.type = "button";
+      outB.onclick = function () { m.close(); cloudSignOut(); };
+      row.appendChild(saveB); row.appendChild(syncB); row.appendChild(outB);
+      card.appendChild(row);
+
+      card.appendChild(el("p", "settings-note", "Tes publications, likes, commentaires, stories et messages partent sur Supabase : ils sont visibles par les autres membres, même sur un autre téléphone."));
+      return;
+    }
+
+    card.appendChild(el("p", "muted", "Connecte-toi avec ton adresse mail pour partager tes publications avec les autres membres."));
+
+    var tabs = el("div"); tabs.style.display = "flex"; tabs.style.gap = "8px"; tabs.style.margin = "10px 0";
+    var bIn = el("button", "primary", "Se connecter"); bIn.type = "button";
+    var bUp = el("button", "secondary", "Créer un compte"); bUp.type = "button";
+    tabs.appendChild(bIn); tabs.appendChild(bUp);
+    card.appendChild(tabs);
+
+    /* le champ nom n'apparaît qu'à l'inscription */
+    var nameWrap = el("div");
+    var nameLab = el("div", "fu-mini", "Nom affiché (inscription seulement)");
+    nameLab.style.margin = "10px 0 4px";
+    var nameIn = doc.createElement("input");
+    nameIn.className = "fu-input"; nameIn.id = "caDisplay"; nameIn.placeholder = "Ex. Isaac"; nameIn.type = "text";
+    nameWrap.appendChild(nameLab); nameWrap.appendChild(nameIn);
+    var email = cloudField(card, "Adresse mail", "email", "caEmail", "toi@exemple.com");
+    var pass = cloudField(card, "Mot de passe (6 caractères minimum)", "password", "caPass", "••••••");
+    var status = el("div", "fu-mini", ""); status.id = "caStatus"; status.style.marginTop = "10px"; status.style.color = "#1c2b46";
+    card.appendChild(status);
+    var submit = el("button", "primary", "Se connecter"); submit.type = "button"; submit.id = "caSubmit";
+    submit.style.marginTop = "12px"; submit.style.width = "100%";
+    card.appendChild(submit);
+    var local = el("button", "secondary", "Continuer sans compte (mode local)"); local.type = "button";
+    local.style.marginTop = "8px"; local.style.width = "100%";
+    local.onclick = m.close;
+    card.appendChild(local);
+    card.appendChild(el("p", "settings-note", "Ton mot de passe est géré par Supabase Auth. FUSUS ne le voit jamais et ne le stocke pas dans la page."));
+
+    var mode = "in";
+    function paint() {
+      submit.textContent = mode === "in" ? "Se connecter" : "Créer mon compte";
+      bIn.className = mode === "in" ? "primary" : "secondary";
+      bUp.className = mode === "up" ? "primary" : "secondary";
+      if (mode === "up") { if (!nameWrap.parentNode) email.parentNode.insertBefore(nameWrap, email); }
+      else if (nameWrap.parentNode) nameWrap.parentNode.removeChild(nameWrap);
+    }
+    bIn.onclick = function () { mode = "in"; paint(); };
+    bUp.onclick = function () { mode = "up"; paint(); };
+    paint();
+
+    submit.onclick = function () {
+      var e = trim(email.value), p = pass.value || "";
+      if (!e || e.indexOf("@") < 1) { status.textContent = "Entre une adresse mail valide."; email.focus(); return; }
+      if (p.length < 6) { status.textContent = "Le mot de passe doit faire au moins 6 caractères."; pass.focus(); return; }
+      status.textContent = "Connexion en cours…";
+      submit.disabled = true;
+      function done(err, ok) {
+        submit.disabled = false;
+        if (err) { status.textContent = "❌ " + err; return; }
+        status.textContent = "✅ " + (ok || "C’est bon !");
+        notify("✅", ok || "Compte connecté");
+        if (cloudLogged()) { m.close(); cloudUpdatePrompt(); }
+      }
+      if (mode === "in") cloudSignIn(e, p, done);
+      else cloudSignUp(e, p, trim(nameIn.value), done);
+    };
+  }
+
+  /* ---------------- interface : membres FUSUS ---------------- */
+  function openCloudPeople() {
+    if (!cloudLogged()) { openCloudAuth(); return; }
+    var m = cloudOverlay("cloudPeople");
+    var card = m.card;
+    var head = el("div"); head.style.display = "flex"; head.style.alignItems = "center"; head.style.gap = "10px";
+    var back = el("button", "secondary", "✕"); back.type = "button"; back.onclick = m.close;
+    head.appendChild(back); head.appendChild(el("h2", null, "Membres FUSUS"));
+    card.appendChild(head);
+    var list = el("div"); list.id = "cloudPeopleList";
+    list.appendChild(el("div", "fu-empty", "Chargement des membres…"));
+    card.appendChild(list);
+    var c = sb();
+    if (!c) { clear(list); list.appendChild(el("div", "fu-empty", "Supabase indisponible.")); return; }
+    c.from("profiles").select("*").limit(100).then(function (r) {
+      clear(list);
+      var rows = r.data || [];
+      var n = 0;
+      each(rows, function (p) {
+        if (cloud.user && p.id === cloud.user.id) return;
+        n++;
+        var row = el("div", "friend-row");
+        row.appendChild(makeAvatar(p.avatar_url || null, initials(p.full_name || p.username || "M"), 38));
+        var meta = el("div"); meta.style.minWidth = "0"; meta.style.flex = "1";
+        meta.appendChild(el("b", null, p.full_name || p.username || "Membre"));
+        meta.appendChild(el("div", "fu-mini", p.bio || "Membre de FUSUS"));
+        row.appendChild(meta);
+        var b = el("button", "primary", "Message"); b.type = "button";
+        b.onclick = function () { m.close(); cloudStartConv(p); };
+        row.appendChild(b);
+        list.appendChild(row);
+      });
+      if (!n) list.appendChild(el("div", "fu-empty", "Aucun autre membre pour l’instant. Envoie le lien FUSUS à tes amis : dès qu’ils créent un compte, ils apparaissent ici."));
+    })["catch"](function (e) {
+      clear(list);
+      list.appendChild(el("div", "fu-empty", "Erreur : " + shortErr(e)));
+    });
+  }
+
+  /* ---------------- démarrage ---------------- */
+  function cloudBoot() {
+    sbInitAuth();
+    setTimeout(function () { cloudUpdatePrompt(); cloudRefreshFeed(); }, 1200);
+    setTimeout(function () { try { cloudRefreshStories(); cloudRefreshGroups(); } catch (e) {} }, 3000);
+    setInterval(function () {
+      if (!cloudLogged()) return;
+      cloudRefreshFeed(); cloudRefreshConvs();
+    }, 45000);
+    window.openCloudAuth = openCloudAuth;
+    window.openCloudPeople = openCloudPeople;
+  }
+})();
+
+</script>
+<noscript><div style="padding:12px;background:#fff3cd;color:#664d03;font:14px Arial;text-align:center">JavaScript est désactivé : active-le pour utiliser FUSUS.</div></noscript>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a7147dcbf8dfc4bc',t:'MTc5ODUwMjA3OQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a7147dcbf8dfc4bc',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>
