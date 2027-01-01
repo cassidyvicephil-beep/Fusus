@@ -22,49 +22,49 @@ const MAX_TOKENS = 400;
 /* --- fournisseurs : le premier dont la clé existe gagne --- */
 function providers() {
   const list = [];
-  if (process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY) {
+  if (envVar("GEMINI_API_KEY") || envVar("GOOGLE_API_KEY")) {
     list.push({
       id: "gemini",
       url: "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
-      key: process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY,
+      key: envVar("GEMINI_API_KEY") || envVar("GOOGLE_API_KEY"),
       models: [
-        process.env.GEMINI_MODEL || "gemini-3.8-flash",
+        envVar("GEMINI_MODEL") || "gemini-3.8-flash",
         "gemini-flash-latest",
         "gemini-3.6-flash",
         "gemini-3.5-flash-lite"
       ]
     });
   }
-  if (process.env.GROQ_API_KEY) {
+  if (envVar("GROQ_API_KEY")) {
     list.push({
       id: "groq",
-      url: process.env.GROQ_BASE_URL || "https://api.groq.com/openai/v1/chat/completions",
-      key: process.env.GROQ_API_KEY,
-      models: [process.env.GROQ_MODEL || "llama-3.1-8b-instant"]
+      url: envVar("GROQ_BASE_URL") || "https://api.groq.com/openai/v1/chat/completions",
+      key: envVar("GROQ_API_KEY"),
+      models: [envVar("GROQ_MODEL") || "llama-3.1-8b-instant"]
     });
   }
-  if (process.env.OPENAI_API_KEY) {
+  if (envVar("OPENAI_API_KEY")) {
     list.push({
       id: "openai",
-      url: process.env.OPENAI_BASE_URL || "https://api.openai.com/v1/chat/completions",
-      key: process.env.OPENAI_API_KEY,
-      models: [process.env.OPENAI_MODEL || "gpt-4o-mini"]
+      url: envVar("OPENAI_BASE_URL") || "https://api.openai.com/v1/chat/completions",
+      key: envVar("OPENAI_API_KEY"),
+      models: [envVar("OPENAI_MODEL") || "gpt-4o-mini"]
     });
   }
-  if (process.env.OPENROUTER_API_KEY) {
+  if (envVar("OPENROUTER_API_KEY")) {
     list.push({
       id: "openrouter",
       url: "https://openrouter.ai/api/v1/chat/completions",
-      key: process.env.OPENROUTER_API_KEY,
-      models: [process.env.OPENROUTER_MODEL || "google/gemini-flash-1.5"]
+      key: envVar("OPENROUTER_API_KEY"),
+      models: [envVar("OPENROUTER_MODEL") || "google/gemini-flash-1.5"]
     });
   }
-  if (process.env.MISTRAL_API_KEY) {
+  if (envVar("MISTRAL_API_KEY")) {
     list.push({
       id: "mistral",
       url: "https://api.mistral.ai/v1/chat/completions",
-      key: process.env.MISTRAL_API_KEY,
-      models: [process.env.MISTRAL_MODEL || "ministral-8b-latest"]
+      key: envVar("MISTRAL_API_KEY"),
+      models: [envVar("MISTRAL_MODEL") || "ministral-8b-latest"]
     });
   }
   return list;
@@ -89,12 +89,12 @@ function cors(res) {
 function diag() {
   return {
     env: {
-      GEMINI_API_KEY: !!process.env.GEMINI_API_KEY,
-      GOOGLE_API_KEY: !!process.env.GOOGLE_API_KEY,
-      GROQ_API_KEY: !!process.env.GROQ_API_KEY,
-      OPENAI_API_KEY: !!process.env.OPENAI_API_KEY,
-      OPENROUTER_API_KEY: !!process.env.OPENROUTER_API_KEY,
-      MISTRAL_API_KEY: !!process.env.MISTRAL_API_KEY
+      GEMINI_API_KEY: !!envVar("GEMINI_API_KEY"),
+      GOOGLE_API_KEY: !!envVar("GOOGLE_API_KEY"),
+      GROQ_API_KEY: !!envVar("GROQ_API_KEY"),
+      OPENAI_API_KEY: !!envVar("OPENAI_API_KEY"),
+      OPENROUTER_API_KEY: !!envVar("OPENROUTER_API_KEY"),
+      MISTRAL_API_KEY: !!envVar("MISTRAL_API_KEY")
     },
     /* noms des variables liées à l'IA (jamais les valeurs) : repère les fautes de frappe */
     nomsIA: Object.keys(process.env).filter(function (k) {
@@ -102,11 +102,23 @@ function diag() {
     }).slice(0, 40),
     nbVariables: Object.keys(process.env).length,
     deploy: {
-      environment: process.env.VERCEL_ENV || null,
-      commit: (process.env.VERCEL_GIT_COMMIT_SHA || "").slice(0, 7) || null,
-      region: process.env.VERCEL_REGION || null
+      environment: envVar("VERCEL_ENV") || null,
+      commit: (envVar("VERCEL_GIT_COMMIT_SHA") || "").slice(0, 7) || null,
+      region: envVar("VERCEL_REGION") || null
     }
   };
+}
+
+/* Lit une variable d'environnement sans tenir compte de la casse :
+   « Gemini_API_Key » (Vercel) ou « GEMINI_API_KEY » donnent le même résultat. */
+function envVar(nom) {
+  if (process.env[nom]) return process.env[nom];
+  const cible = nom.toLowerCase().replace(/_/g, "");
+  const cles = Object.keys(process.env);
+  for (let i = 0; i < cles.length; i++) {
+    if (cles[i].toLowerCase().replace(/_/g, "") === cible) return process.env[cles[i]];
+  }
+  return undefined;
 }
 
 export default async function handler(req, res) {
